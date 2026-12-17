@@ -498,7 +498,8 @@
     } else {
       const c = state.contact || {};
       const rows = Object.keys(CONTACTS).filter(k => String(c[k] || "").trim()).map(k => {
-        const m = CONTACTS[k], v = String(c[k]).trim(), href = safeUrl(m.url(v));
+        const m = CONTACTS[k], v = String(c[k]).trim();
+        const href = k === "email" ? (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v) ? `mailto:${v}` : "#") : safeUrl(m.url(v));
         const shown = k === "shopee_shop" ? "看所有商品，或按「聊聊」直接詢問" : v.replace(/^https?:\/\/(www\.)?/, "");
         return `<a class="contact" href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
           <span class="c-icon" style="background:${m.color}">${esc(m.icon)}</span>
