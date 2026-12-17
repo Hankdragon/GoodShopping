@@ -245,7 +245,7 @@
   .c-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
   .c-text { min-width: 0; display: grid; }
   .c-text b { font-size: 15px; }
-  .c-text span { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .c-text span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
   .contact .arrow { margin-left: auto; }
   .page-note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
   .page-note a { color: var(--text); font-weight: 700; text-decoration: none; }
@@ -459,7 +459,7 @@
       const c = state.contact || {};
       const rows = Object.keys(CONTACTS).filter(k => String(c[k] || "").trim()).map(k => {
         const m = CONTACTS[k], v = String(c[k]).trim(), href = safeUrl(m.url(v));
-        const shown = k === "shopee_shop" ? "看所有商品、追蹤賣場" : v.replace(/^https?:\/\/(www\.)?/, "");
+        const shown = k === "shopee_shop" ? "看所有商品，或按「聊聊」直接詢問" : v.replace(/^https?:\/\/(www\.)?/, "");
         return `<a class="contact" href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
           <span class="c-icon" style="background:${m.color}">${esc(m.icon)}</span>
           <span class="c-text"><b>${esc(m.label)}</b><span>${esc(shown)}</span></span>
@@ -467,8 +467,8 @@
       }).join("");
       pg.innerHTML = `${back}<h2>聯絡方式</h2>
         <div class="contacts">${rows}
-          <div class="contact"><span class="c-icon" style="background:var(--shopee)">蝦</span>
-            <span class="c-text"><b>蝦皮聊聊</b><span style="white-space:normal">在任一商品的蝦皮頁面按「聊聊」即可直接詢問</span></span></div>
+          ${c.shopee_shop ? "" : `<div class="contact"><span class="c-icon" style="background:var(--shopee)">蝦</span>
+                <span class="c-text"><b>蝦皮聊聊</b><span style="white-space:normal">在任一商品的蝦皮頁面按「聊聊」即可直接詢問</span></span></div>`}
         </div>`;
       document.title = `聯絡方式｜${state.siteTitle}`;
     }
