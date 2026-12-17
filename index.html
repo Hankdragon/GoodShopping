@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小電舖 Good Shopping</title>
-<meta name="description" content="小電舖 Good Shopping：蝦皮與 7-Eleven 商品，每項都有詳細說明。">
+<title>小電鋪 Good Shopping</title>
+<meta name="description" content="小電鋪 Good Shopping：蝦皮與 7-Eleven 商品，每項都有詳細說明。">
 <link rel="canonical" href="https://hankdragon.github.io/Good_Shopping/">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="images/icon-logo-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-logo-192.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="小電舖 Good Shopping">
-<meta property="og:title" content="小電舖 Good Shopping">
-<meta property="og:description" content="小電舖 Good Shopping：蝦皮與 7-Eleven 商品。">
+<meta property="og:site_name" content="小電鋪 Good Shopping">
+<meta property="og:title" content="小電鋪 Good Shopping">
+<meta property="og:description" content="小電鋪 Good Shopping：蝦皮與 7-Eleven 商品。">
 <meta property="og:url" content="https://hankdragon.github.io/Good_Shopping/">
 <meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-logo-v3.png">
 <meta property="og:image:width" content="1200">
@@ -246,9 +246,9 @@
 <body>
 <div class="wrap" id="top">
   <header>
-    <h1><a class="home" href="./" aria-label="回首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電舖" width="760" height="494"></a></h1>
+    <h1><a class="home" href="./" aria-label="回首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電鋪" width="760" height="494"></a></h1>
     <div class="brand-text">
-      <p class="site-name">小電舖 <span>Good Shopping</span></p>
+      <p class="site-name">小電鋪 <span>Good Shopping</span></p>
       <p class="subtitle" id="subtitle" hidden></p>
     </div>
     <button class="menu-btn" id="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="menu">
@@ -278,7 +278,7 @@
 
   <footer class="site-footer">
     <div>
-      <p class="f-brand"><img src="images/logo-xdp.png" alt="小電舖" width="760" height="494" loading="lazy"></p>
+      <p class="f-brand"><img src="images/logo-xdp.png" alt="小電鋪" width="760" height="494" loading="lazy"></p>
       <p class="f-tag">用過、覺得好，才放上來</p>
     </div>
     <nav class="f-links" aria-label="頁尾連結">
@@ -290,7 +290,7 @@
       本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面。<br>
       商品價格、庫存與優惠以各平台頁面顯示為準。
     </p>
-    <p class="f-copy">© <span id="year"></span> 小電舖 Good Shopping</p>
+    <p class="f-copy">© <span id="year"></span> 小電鋪 Good Shopping</p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -444,7 +444,7 @@
       ${n("seven") ? link("7-Eleven 好物", "seven", "", n("seven")) : ""}
       ${cats.length ? `<hr><h4>分類</h4>${cats.map(c => link(c, "all", c, state.items.filter(i => i.category === c).length)).join("")}` : ""}
       <hr>
-      <a href="#" data-about>關於小電舖<small>→</small></a>`;
+      <a href="#" data-about>關於小電鋪<small>→</small></a>`;
   }
 
   function toggleMenu(open) {
