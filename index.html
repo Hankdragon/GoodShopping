@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小電舖 Good Shopping</title>
-<meta name="description" content="精選蝦皮與 7-Eleven 好物推薦，每項商品都有詳細說明，點了就能直接去買。">
+<meta name="description" content="小電舖 Good Shopping：蝦皮與 7-Eleven 商品，每項都有詳細說明。">
 <link rel="canonical" href="https://hankdragon.github.io/Good_Shopping/">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
@@ -14,9 +14,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小電舖 Good Shopping">
 <meta property="og:title" content="小電舖 Good Shopping">
-<meta property="og:description" content="精選蝦皮與 7-Eleven 好物推薦，點了就能直接去買。">
+<meta property="og:description" content="小電舖 Good Shopping：蝦皮與 7-Eleven 商品。">
 <meta property="og:url" content="https://hankdragon.github.io/Good_Shopping/">
-<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-logo-v2.png">
+<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-logo-v3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -249,7 +249,7 @@
     <h1><a class="home" href="./" aria-label="回首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電舖" width="760" height="494"></a></h1>
     <div class="brand-text">
       <p class="site-name">小電舖 <span>Good Shopping</span></p>
-      <p class="subtitle" id="subtitle"></p>
+      <p class="subtitle" id="subtitle" hidden></p>
     </div>
     <button class="menu-btn" id="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -287,7 +287,7 @@
       <a href="#" id="to-top">回到頂端 ↑</a>
     </nav>
     <p class="f-note">
-      本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面，部分為推廣連結，透過連結購買不會讓你多付任何費用。<br>
+      本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面。<br>
       商品價格、庫存與優惠以各平台頁面顯示為準。
     </p>
     <p class="f-copy">© <span id="year"></span> 小電舖 Good Shopping</p>
@@ -499,6 +499,7 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       if (data.title) { $("logo").alt = data.title; document.title = state.siteTitle = data.title; }
+      $("subtitle").hidden = !data.subtitle;
       $("subtitle").innerHTML = String(data.subtitle || "").split("，").map((t, n, all) => `<span class="nb">${esc(t)}${n < all.length - 1 ? "，" : ""}</span>`).join("");
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
       setCounts(); renderChips(); render(); renderMenu(); route();
