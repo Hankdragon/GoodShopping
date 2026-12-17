@@ -54,8 +54,10 @@
     line-height: 1.5;
   }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
-  header { padding: 24px 0 16px; text-align: center; }
-  .logo { display: block; width: min(300px, 72vw); height: auto; margin: 0 auto 6px; }
+  header { padding: 14px 0 8px; display: flex; align-items: center; gap: 14px; }
+  .logo { display: block; width: clamp(112px, 30vw, 168px); height: auto; }
+  .home { display: block; flex: none; }
+  header .subtitle { font-size: 14px; line-height: 1.5; }
   h1 { margin: 0; line-height: 0; font-size: clamp(26px, 6vw, 36px); letter-spacing: .02em; }
   .subtitle { margin: 0; color: var(--muted); text-wrap: balance; }
 
@@ -218,11 +220,11 @@
 </head>
 <body>
 <div class="wrap" id="top">
-  <div id="list-view">
   <header>
-    <h1><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電舖" width="760" height="494"></h1>
+    <h1><a class="home" href="./" aria-label="回首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電舖" width="760" height="494"></a></h1>
     <p class="subtitle" id="subtitle"></p>
   </header>
+  <div id="list-view">
 
   <div class="controls">
     <div class="tabs" role="tablist">
