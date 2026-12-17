@@ -6,28 +6,30 @@
 <title>小電舖</title>
 <meta name="description" content="精選蝦皮與 7-Eleven 好物推薦，每項商品都有詳細說明，點了就能直接去買。">
 <link rel="canonical" href="https://hankdragon.github.io/Good_Shopping/">
-<meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fff8e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="images/icon-xdp-32.png">
-<link rel="apple-touch-icon" href="images/icon-xdp-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-logo-32.png">
+<link rel="apple-touch-icon" href="images/icon-logo-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-logo-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小電舖">
 <meta property="og:title" content="小電舖">
 <meta property="og:description" content="精選蝦皮與 7-Eleven 好物推薦，點了就能直接去買。">
 <meta property="og:url" content="https://hankdragon.github.io/Good_Shopping/">
-<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-xiaodianpu.png">
+<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-logo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
-    --bg: #f7f5f2;
+    --bg: #fff8e6;
     --card: #ffffff;
-    --text: #1f1d1a;
-    --muted: #6f6a63;
-    --line: #e7e2db;
-    --chip: #efebe5;
+    --text: #121a33;
+    --muted: #64687a;
+    --line: #efe3c4;
+    --chip: #fdefc8;
+    --brand: #fbbf24;
     --shopee: #ee4d2d;
     --seven: #00824b;
     --seven-accent: #f47920;
@@ -35,12 +37,12 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #171614;
-      --card: #22201d;
-      --text: #f2efea;
-      --muted: #a39d94;
-      --line: #34312c;
-      --chip: #2c2a26;
+      --bg: #10162b;
+      --card: #1a2140;
+      --text: #f5f1e6;
+      --muted: #a4a8bd;
+      --line: #2b3357;
+      --chip: #252d52;
     }
   }
   * { box-sizing: border-box; }
@@ -52,9 +54,10 @@
     line-height: 1.5;
   }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
-  header { padding: 36px 0 20px; }
-  h1 { margin: 0 0 6px; font-size: clamp(26px, 6vw, 36px); letter-spacing: .02em; }
-  .subtitle { margin: 0; color: var(--muted); }
+  header { padding: 24px 0 16px; text-align: center; }
+  .logo { display: block; width: min(300px, 72vw); height: auto; margin: 0 auto 6px; }
+  h1 { margin: 0; line-height: 0; font-size: clamp(26px, 6vw, 36px); letter-spacing: .02em; }
+  .subtitle { margin: 0; color: var(--muted); text-wrap: balance; }
 
   .controls {
     position: sticky; top: 0; z-index: 5;
@@ -184,7 +187,7 @@
   }
   .toast.show { opacity: 1; }
   a:focus-visible, button:focus-visible, input:focus-visible {
-    outline: 3px solid var(--seven-accent); outline-offset: 2px;
+    outline: 3px solid var(--brand); outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
@@ -200,7 +203,8 @@
     display: grid; gap: 14px;
     text-align: center;
   }
-  .f-brand { color: var(--text); font-weight: 700; font-size: 16px; margin: 0; }
+  .f-brand { margin: 0; line-height: 0; }
+  .f-brand img { width: 140px; height: auto; }
   .f-tag { margin: 2px 0 0; }
   .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .f-links a {
@@ -216,7 +220,7 @@
 <div class="wrap" id="top">
   <div id="list-view">
   <header>
-    <h1 id="title">小電舖</h1>
+    <h1><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電舖" width="760" height="494"></h1>
     <p class="subtitle" id="subtitle"></p>
   </header>
 
@@ -239,7 +243,7 @@
 
   <footer class="site-footer">
     <div>
-      <p class="f-brand">小電舖</p>
+      <p class="f-brand"><img src="images/logo-xdp.png" alt="小電舖" width="760" height="494" loading="lazy"></p>
       <p class="f-tag">用過、覺得好，才放上來</p>
     </div>
     <nav class="f-links" aria-label="頁尾連結">
@@ -421,7 +425,7 @@
   fetch("links.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
-      if (data.title) { $("title").textContent = data.title; document.title = state.siteTitle = data.title; }
+      if (data.title) { $("logo").alt = data.title; document.title = state.siteTitle = data.title; }
       $("subtitle").textContent = data.subtitle || "";
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
       setCounts(); renderChips(); render(); route();
