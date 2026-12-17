@@ -204,6 +204,9 @@
     border-radius: 14px; padding: 0 16px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .d-hint { margin: 0; color: var(--muted); font-size: 13px; }
+  .d-share.icon { padding: 0 14px; display: grid; place-items: center; }
+  .d-actions .d-buy + .d-buy, .buybar .d-buy + .d-buy { flex: 1; }
+  .meta .badge + .badge { margin-left: -2px; }
   .d-desc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 8px; box-shadow: var(--shadow); }
   .d-desc h3 { margin: 0 0 10px; font-size: 16px; }
   .d-desc p { margin: 0 0 10px; line-height: 1.85; }
@@ -379,10 +382,15 @@
     try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : "#"; } catch { return "#"; }
   }
   const storeOf = i => STORES[i.store] || { label: i.store, button: "前往購買" };
+  // every place a product can be bought: main store first, then any "also" links
+  const buyLinks = i => [{ store: i.store, url: i.url }, ...[].concat(i.also || [])].filter(l => l && l.store && l.url);
+  const sellsAt = (i, st) => buyLinks(i).some(l => l.store === st);
+  const badges = i => buyLinks(i).map(l => `<span class="badge ${esc(l.store)}">${esc((STORES[l.store] || { label: l.store }).label)}</span>`).join("");
+  const storeNames = i => buyLinks(i).map(l => (STORES[l.store] || { label: l.store }).label).join("／");
 
   /* ---------- list ---------- */
   function renderChips() {
-    const pool = state.items.filter(i => state.store === "all" || i.store === state.store);
+    const pool = state.items.filter(i => state.store === "all" || sellsAt(i, state.store));
     const cats = ["全部", ...new Set(pool.map(i => i.category).filter(Boolean))];
     if (!cats.includes(state.category)) state.category = "全部";
     $("chips").hidden = cats.length <= 2 && pool.every(i => i.category === cats[1]);
@@ -399,10 +407,10 @@
     return `<a class="card" href="#/item/${encodeURIComponent(i.id)}" aria-label="${esc(i.name)}">
       <div class="thumb">${thumb}</div>
       <div class="body">
-        <div class="meta"><span class="badge ${esc(i.store)}">${esc(s.label)}</span>${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+        <div class="meta">${badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
         <p class="name">${esc(i.name)}</p>
         ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
-        <div class="foot">${i.price ? `<span class="price">${esc(i.price)}</span>` : `<span class="price none">價格見${esc(s.label)}</span>`}<span class="arrow" aria-hidden="true">${ARROW}</span></div>
+        <div class="foot">${i.price ? `<span class="price">${esc(i.price)}</span>` : `<span class="price none">價格見${buyLinks(i).length > 1 ? "平台" : esc(storeNames(i))}</span>`}<span class="arrow" aria-hidden="true">${ARROW}</span></div>
       </div>
     </a>`;
   }
@@ -410,7 +418,7 @@
   function render() {
     const q = state.q.trim().toLowerCase();
     const list = state.items.filter(i =>
-      (state.store === "all" || i.store === state.store) &&
+      (state.store === "all" || sellsAt(i, state.store)) &&
       (state.category === "全部" || i.category === state.category) &&
       (!q || `${i.name} ${i.note || ""} ${i.category || ""} ${[].concat(i.details || []).join(" ")}`.toLowerCase().includes(q))
     );
@@ -420,7 +428,7 @@
   }
 
   function setCounts() {
-    const n = st => state.items.filter(i => st === "all" || i.store === st).length;
+    const n = st => state.items.filter(i => st === "all" || sellsAt(i, st)).length;
     $("c-all").textContent = n("all");
     $("c-shopee").textContent = n("shopee");
     $("c-seven").textContent = n("seven");
@@ -447,9 +455,13 @@
     ).join("");
     const others = state.items.filter(x => x !== i);
     const related = [...others.filter(x => x.store === i.store), ...others.filter(x => x.store !== i.store)].slice(0, 4);
-    const actions = `
-      <a class="d-buy ${esc(i.store)}" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer sponsored">${esc(s.button)} ${ARROW.replace('<svg', '<svg width="18" height="18"')}</a>
-      <button class="d-share" data-share aria-label="分享這個商品">分享</button>`;
+    const links = buyLinks(i);
+    const SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+    const actions = links.map(l => {
+        const st = STORES[l.store] || { button: "前往購買" };
+        return `<a class="d-buy ${esc(l.store)}" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer sponsored">${esc(st.button)}${links.length > 1 ? "" : " " + ARROW.replace('<svg', '<svg width="18" height="18"')}</a>`;
+      }).join("") +
+      `<button class="d-share${links.length > 1 ? " icon" : ""}" data-share aria-label="分享這個商品">${links.length > 1 ? SHARE : "分享"}</button>`;
     const d = $("detail");
     d.dataset.store = i.store;
     d.innerHTML = `
@@ -457,11 +469,11 @@
       <div class="d-top">
         <div class="d-img">${i.image ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}">` : "🛍️"}</div>
         <div class="d-info">
-          <div class="meta"><span class="badge ${esc(i.store)}">${esc(s.label)}</span>${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+          <div class="meta">${badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
           <h2 class="d-name">${esc(i.name)}</h2>
-          ${i.price ? `<p class="d-price">${esc(i.price)}</p>` : `<p class="d-price none">價格請見${esc(s.label)}頁面</p>`}
+          ${i.price ? `<p class="d-price">${esc(i.price)}</p>` : `<p class="d-price none">價格請見${esc(storeNames(i))}頁面</p>`}
           <div class="d-actions">${actions}</div>
-          <p class="d-hint">價格、庫存與優惠以${esc(s.label)}頁面顯示為準</p>
+          <p class="d-hint">${links.length > 1 ? "兩個平台都買得到，選你方便的就好。" : ""}價格、庫存與優惠以${esc(storeNames(i))}頁面顯示為準</p>
           ${para ? `<section class="d-desc"><h3>商品說明</h3>${para}</section>` : ""}
         </div>
       </div>
@@ -531,7 +543,7 @@
       description: [].concat(i.details || i.note || []).map(t => String(t).replace(/^!\s*/, "")).join(" "),
       category: i.category || undefined,
       image: i.image ? safeUrl(i.image) : undefined,
-      offers: price ? { "@type": "Offer", price, priceCurrency: "TWD", url: safeUrl(i.url) } : undefined
+      offers: price ? buyLinks(i).map(l => ({ "@type": "Offer", price, priceCurrency: "TWD", url: safeUrl(l.url) })) : undefined
     });
   }
 
@@ -573,7 +585,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function renderMenu() {
-    const n = st => state.items.filter(i => st === "all" || i.store === st).length;
+    const n = st => state.items.filter(i => st === "all" || sellsAt(i, st)).length;
     const cats = [...new Set(state.items.map(i => i.category).filter(Boolean))];
     const link = (label, store, cat, count) =>
       `<a href="#" data-store="${store}" ${cat ? `data-cat="${esc(cat)}"` : ""}>${esc(label)}<small>${count}</small></a>`;

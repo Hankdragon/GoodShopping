@@ -40,3 +40,13 @@
   - `instagram`：IG 帳號或網址
   - `facebook`：粉專名稱或網址
   - `shopee_shop`：蝦皮賣場網址
+
+## 同一個商品在兩個平台都有賣
+
+在商品裡加 `also`，詳細頁就會出現兩個購買按鈕，兩個分頁也都會出現這個商品：
+
+```json
+"also": [
+  { "store": "seven", "url": "https://myship.7-11.com.tw/..." }
+]
+```
