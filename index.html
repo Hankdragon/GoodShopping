@@ -64,10 +64,33 @@
   @media (min-width: 720px) { .wrap { padding: 0 24px; } body { font-size: 16px; } }
 
   /* ---------- header ---------- */
-  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; position: relative; }
-  .site-header h1 { margin: 0; line-height: 0; }
-  .home { display: inline-block; border-radius: 12px; }
-  .logo { display: block; width: clamp(92px, 24vw, 124px); height: auto; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    -webkit-backdrop-filter: saturate(1.3) blur(10px); backdrop-filter: saturate(1.3) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar::before {
+    content: ""; display: block; height: 5px;
+    background: repeating-linear-gradient(90deg, #fbbf24 0 28px, #fff7e0 28px 56px);
+  }
+  .topbar-in { display: flex; align-items: center; gap: 16px; height: 72px; position: relative; }
+  .topbar h1 { margin: 0; line-height: 0; flex: none; }
+  .home { display: inline-block; border-radius: 10px; }
+  .logo { display: block; height: 60px; width: auto; }
+  .nav-links { display: none; margin-left: auto; gap: 4px; align-items: center; }
+  .nav-links a {
+    color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px;
+    padding: 8px 14px; border-radius: 999px;
+  }
+  .nav-links a:hover { background: var(--chip); }
+  .nav-links a.shop { background: var(--shopee); color: #fff; margin-left: 6px; }
+  .nav-links a.shop:hover { filter: brightness(1.05); }
+  .topbar .menu-btn { margin-left: auto; }
+  @media (min-width: 860px) {
+    .nav-links { display: flex; }
+    .topbar .menu-btn { display: none; }
+  }
   .menu-btn {
     width: 44px; height: 44px; border-radius: 14px;
     border: 1px solid var(--line); background: var(--card); color: var(--text);
@@ -75,7 +98,7 @@
   }
   .menu-btn svg { width: 22px; height: 22px; }
   .menu {
-    position: absolute; right: 0; top: calc(100% - 2px); z-index: 40;
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
     width: min(290px, calc(100vw - 32px));
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     box-shadow: 0 18px 40px rgba(0,0,0,.16); padding: 8px;
@@ -88,17 +111,12 @@
   .menu a:hover { background: var(--chip); }
   .menu a small { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
   .menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 6px; }
-  .menu-backdrop { position: fixed; inset: 0; z-index: 35; }
+  .menu-backdrop { position: fixed; inset: 0; z-index: 25; }
 
   /* ---------- toolbar ---------- */
-  .toolbar {
-    position: sticky; top: 0; z-index: 10;
-    background: var(--bg);
-    margin: 0 -16px; padding: 10px 16px;
-    display: grid; gap: 10px;
-  }
+  .toolbar { display: grid; gap: 10px; margin: 18px 0 4px; }
   @media (min-width: 720px) {
-    .toolbar { margin: 0 -24px; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
     .toolbar .search-box { flex: 1 1 320px; max-width: 520px; }
     .toolbar .chips { flex-basis: 100%; }
   }
@@ -130,8 +148,43 @@
   }
   .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 
+  /* ---------- featured ---------- */
+  .featured {
+    margin-top: 20px; border-radius: 24px; overflow: hidden; color: #f4efe6;
+    background: linear-gradient(160deg, #1d4337 0%, #163329 55%, #10261f 100%);
+    display: grid; text-decoration: none; box-shadow: 0 10px 30px rgba(16,38,31,.25);
+  }
+  @media (min-width: 720px) { .featured { grid-template-columns: 1.05fr 1fr; align-items: center; } }
+  .featured .f-img {
+    aspect-ratio: 4 / 3; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent);
+            mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  }
+  @media (min-width: 720px) {
+    .featured .f-img {
+      order: 2; aspect-ratio: 4 / 3;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%);
+              mask-image: linear-gradient(to right, transparent, #000 10%);
+    }
+  }
+  .featured .f-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .featured:hover .f-img img { transform: scale(1.03); }
+  .featured .f-text { padding: 4px 22px 26px; display: grid; gap: 10px; justify-items: start; }
+  @media (min-width: 720px) { .featured .f-text { padding: 40px 44px; gap: 14px; } }
+  .featured .f-kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #fbbf24; }
+  .featured h2 { margin: 0; font-size: clamp(24px, 6.4vw, 38px); line-height: 1.25; letter-spacing: .01em; color: #fff; }
+  .featured p { margin: 0; color: #cfd8d2; font-size: 15px; line-height: 1.7; }
+  .featured .f-cta {
+    margin-top: 6px; display: inline-flex; align-items: center; gap: 8px;
+    background: #fbbf24; color: #1f1d1a; font-weight: 800; font-size: 15px;
+    padding: 11px 18px; border-radius: 999px;
+  }
+  .featured .f-cta svg { width: 16px; height: 16px; }
+
   /* ---------- list ---------- */
-  .result { margin: 6px 0 12px; color: var(--muted); font-size: 13px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 14px; }
+  .sec-head h2 { margin: 0; font-size: clamp(20px, 5vw, 24px); letter-spacing: .01em; }
+  .result { margin: 0; color: var(--muted); font-size: 13px; white-space: nowrap; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
   @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
@@ -143,7 +196,12 @@
   }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
   .card:active { transform: translateY(-1px); }
-  .thumb { position: relative; aspect-ratio: 1 / 1; background: #fff; border-bottom: 1px solid var(--line); display: grid; place-items: center; font-size: 40px; }
+  .thumb { position: relative; aspect-ratio: 1 / 1; background: #fff; display: grid; place-items: center; font-size: 40px; overflow: hidden; }
+  .thumb img { transition: transform .35s ease; }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .t-badges { position: absolute; left: 10px; top: 10px; display: flex; gap: 4px; flex-wrap: wrap; z-index: 1; }
+  .t-badges .badge { box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .cat { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
   .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   @media (min-width: 720px) { .body { padding: 14px 16px 16px; } }
@@ -322,17 +380,26 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="site-header">
+<header class="topbar">
+  <div class="wrap topbar-in">
     <h1><a class="home" href="./" aria-label="小電鋪 Good Shopping 首頁"><img class="logo" id="logo" src="images/logo-full-v2.png" alt="小電鋪 Good Shopping™" width="760" height="589"></a></h1>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#" data-goto="all">全部商品</a>
+      <a href="#/about">關於我們</a>
+      <a href="#/contact">聯絡方式</a>
+      <a class="shop" id="nav-shop" href="#" target="_blank" rel="noopener noreferrer" hidden>蝦皮賣場 ↗</a>
+    </nav>
     <button class="menu-btn" id="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="menu" id="menu" aria-label="選單" hidden></nav>
-  </header>
-  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  </div>
+</header>
+<div class="menu-backdrop" id="menu-backdrop" hidden></div>
+<div class="wrap">
 
   <div id="list-view">
+    <a class="featured" id="featured" href="#" hidden></a>
     <div class="toolbar">
       <div class="tabs" id="tabs" role="tablist" hidden>
         <button class="tab" role="tab" data-store="all" aria-selected="true">全部<span class="count" id="c-all"></span></button>
@@ -345,7 +412,7 @@
       </label>
       <div class="chips" id="chips"></div>
     </div>
-    <p class="result" id="result" aria-live="polite"></p>
+    <div class="sec-head"><h2 id="sec-title">全部商品</h2><p class="result" id="result" aria-live="polite"></p></div>
     <main class="grid" id="grid"><p class="empty" style="grid-column:1/-1">載入中…</p></main>
     <p class="empty" id="empty" hidden>找不到符合的商品</p>
   </div>
@@ -434,12 +501,11 @@
       ? `<img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" decoding="async">`
       : "🛍️";
     return `<a class="card" href="#/item/${encodeURIComponent(i.id)}" aria-label="${esc(i.name)}">
-      <div class="thumb">${thumb}</div>
+      <div class="thumb">${thumb}<div class="t-badges">${i.status === "coming" ? `<span class="badge soon">即將推出</span>` : badges(i)}</div></div>
       <div class="body">
-        <div class="meta">${i.status === "coming" ? `<span class="badge soon">即將推出</span>` : badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+        ${i.category ? `<span class="cat">${esc(i.category)}</span>` : ""}
         <p class="name">${esc(i.name)}</p>
-        ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
-        <div class="foot">${i.status === "coming" ? `<span class="price soon">即將推出</span>` : i.price ? `<span class="price">${esc(i.price)}</span>` : `<span class="price none">價格見${buyLinks(i).length > 1 ? "平台" : esc(storeNames(i))}</span>`}<span class="arrow" aria-hidden="true">${ARROW}</span></div>
+        <div class="foot">${i.status === "coming" ? `<span class="price soon">敬請期待</span>` : i.price ? `<span class="price">${esc(i.price)}</span>` : `<span class="price none">價格見${buyLinks(i).length > 1 ? "平台" : esc(storeNames(i))}</span>`}</div>
       </div>
     </a>`;
   }
@@ -453,7 +519,23 @@
     );
     $("grid").innerHTML = list.map(cardHtml).join("");
     $("empty").hidden = list.length > 0 || !state.items.length;
-    $("result").textContent = state.items.length ? `${q ? "搜尋結果 · " : ""}共 ${list.length} 件商品` : "商品整理中，敬請期待！";
+    const plain = state.store === "all" && state.category === "全部" && !q;
+    const fi = plain && state.items.find(x => x.featured);
+    const fe = $("featured");
+    if (fi) {
+      fe.href = `#/item/${encodeURIComponent(fi.id)}`;
+      fe.innerHTML = `<div class="f-img">${fi.image ? `<img src="${esc(safeUrl(fi.image))}" alt="${esc(fi.name)}">` : ""}</div>
+        <div class="f-text">
+          <span class="f-kicker">${fi.status === "coming" ? "COMING SOON · 即將推出" : "精選推薦"}</span>
+          <h2>${esc(fi.name)}</h2>
+          ${fi.note ? `<p>${esc(fi.note)}</p>` : ""}
+          <span class="f-cta">看詳情 ${ARROW}</span>
+        </div>`;
+      fe.hidden = false;
+    } else fe.hidden = true;
+    $("sec-title").textContent = q ? "搜尋結果" : state.category !== "全部" ? state.category
+      : state.store !== "all" ? `${(STORES[state.store] || {}).label || ""} 好物` : "全部商品";
+    $("result").textContent = state.items.length ? `共 ${list.length} 件` : "商品整理中，敬請期待！";
   }
 
   function setCounts() {
@@ -693,7 +775,7 @@
       if (data.title) document.title = state.siteTitle = data.title;
       state.about = data.about; state.contact = data.contact;
       const ct = data.contact || {};
-      if (ct.shopee_shop) { $("f-shop").href = safeUrl(ct.shopee_shop); $("f-shop").hidden = false; }
+      if (ct.shopee_shop) { $("f-shop").href = $("nav-shop").href = safeUrl(ct.shopee_shop); $("f-shop").hidden = $("nav-shop").hidden = false; }
       if (ct.myship) { $("f-myship").href = safeUrl(ct.myship); $("f-myship").hidden = false; }
       if (ct.email && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(ct.email.trim())) { $("f-mail").href = `mailto:${ct.email.trim()}`; $("f-mail-li").hidden = false; }
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
