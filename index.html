@@ -251,17 +251,38 @@
   .page-note a { color: var(--text); font-weight: 700; text-decoration: none; }
 
   /* ---------- footer ---------- */
-  .site-footer {
-    margin-top: 56px; padding: 32px 0 28px; border-top: 1px solid var(--line);
-    color: var(--muted); font-size: 13px; display: grid; gap: 16px; justify-items: center; text-align: center;
+  .site-footer { margin-top: 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .f-main { display: grid; gap: 28px; padding: 32px 0 24px; }
+  @media (min-width: 720px) { .f-main { grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding: 40px 0 28px; } }
+  .f-brand { display: grid; gap: 14px; justify-items: start; }
+  @media (max-width: 719px) { .f-brand { justify-items: center; text-align: center; } }
+  .f-brand img { width: 128px; height: auto; display: block; }
+  .f-shop-btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--shopee); color: #fff; font-weight: 700; font-size: 14px;
+    padding: 9px 16px; border-radius: 999px;
   }
-  .f-brand { margin: 0; }
-  .f-brand img { width: 120px; height: auto; display: block; }
-  .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .f-links a { color: var(--text); text-decoration: none; background: var(--chip); border-radius: 999px; padding: 7px 14px; font-weight: 600; }
-  .f-links a:hover { background: var(--line); }
-  .f-note { margin: 0; line-height: 1.8; }
-  .f-copy { margin: 0; font-size: 12px; }
+  .f-shop-btn:hover { filter: brightness(1.05); }
+  .f-cols { display: contents; }
+  @media (max-width: 719px) {
+    .f-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; }
+    .f-bottom { flex-direction: column; text-align: center; }
+  }
+  .f-col h4 { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+  .f-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .f-col a { display: inline-block; padding: 6px 0; color: var(--text); text-decoration: none; font-weight: 600; }
+  .f-col a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .f-bottom {
+    border-top: 1px solid var(--line); padding: 16px 0 calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; font-size: 12px; line-height: 1.7;
+  }
+  .f-note { margin: 0; }
+  .f-copy { margin: 0; }
+  .to-top {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
 
   .toast {
     position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -307,17 +328,36 @@
   <noscript><p class="empty">請開啟 JavaScript 以瀏覽商品。</p></noscript>
 
   <footer class="site-footer">
-    <p class="f-brand"><img src="images/logo-full-v2.png" alt="小電鋪 Good Shopping™" width="760" height="589" loading="lazy"></p>
-    <nav class="f-links" aria-label="頁尾連結">
-      <a href="#" data-goto="shopee">看蝦皮好物</a>
-      <a href="#" data-goto="seven">看 7-Eleven 好物</a>
-      <a href="#" id="f-shop" target="_blank" rel="noopener noreferrer" hidden>蝦皮賣場 ↗</a>
-      <a href="#/about">關於我們</a>
-      <a href="#/contact">聯絡方式</a>
-      <a href="#" id="to-top">回到頂端 ↑</a>
-    </nav>
-    <p class="f-note">本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面。<br>商品價格、庫存與優惠以各平台頁面顯示為準。</p>
-    <p class="f-copy">© <span id="year"></span> 小電鋪 Good Shopping</p>
+    <div class="f-main">
+      <div class="f-brand">
+        <img src="images/logo-full-v2.png" alt="小電鋪 Good Shopping™" width="760" height="589" loading="lazy">
+        <a class="f-shop-btn" id="f-shop" href="#" target="_blank" rel="noopener noreferrer" hidden>逛蝦皮賣場 ↗</a>
+      </div>
+      <div class="f-cols">
+        <nav class="f-col" aria-label="逛逛">
+          <h4>逛逛</h4>
+          <ul>
+            <li><a href="#" data-goto="all">全部商品</a></li>
+            <li><a href="#" data-goto="shopee">蝦皮好物</a></li>
+            <li><a href="#" data-goto="seven">7-Eleven 好物</a></li>
+          </ul>
+        </nav>
+        <nav class="f-col" aria-label="關於">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="#/about">關於我們</a></li>
+            <li><a href="#/contact">聯絡方式</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <div>
+        <p class="f-note">本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面，商品價格、庫存與優惠以各平台頁面顯示為準。</p>
+        <p class="f-copy">© <span id="year"></span> 小電鋪 Good Shopping</p>
+      </div>
+      <button class="to-top" id="to-top" type="button">回到頂端 ↑</button>
+    </div>
   </footer>
 </div>
 <div class="buybar" id="buybar" hidden></div>
@@ -387,7 +427,7 @@
     const stores = ["shopee", "seven"].filter(st => n(st));
     ["shopee", "seven"].forEach(st => {
       document.querySelector(`.tab[data-store="${st}"]`).hidden = !n(st);
-      const f = document.querySelector(`[data-goto="${st}"]`); if (f) f.hidden = !n(st);
+      const f = document.querySelector(`[data-goto="${st}"]`); if (f) (f.closest("li") || f).hidden = !n(st);
     });
     $("tabs").hidden = stores.length < 2;
   }
