@@ -311,6 +311,7 @@
     <nav class="f-links" aria-label="頁尾連結">
       <a href="#" data-goto="shopee">看蝦皮好物</a>
       <a href="#" data-goto="seven">看 7-Eleven 好物</a>
+      <a href="#" id="f-shop" target="_blank" rel="noopener noreferrer" hidden>蝦皮賣場 ↗</a>
       <a href="#/about">關於我們</a>
       <a href="#/contact">聯絡方式</a>
       <a href="#" id="to-top">回到頂端 ↑</a>
@@ -458,7 +459,7 @@
       const c = state.contact || {};
       const rows = Object.keys(CONTACTS).filter(k => String(c[k] || "").trim()).map(k => {
         const m = CONTACTS[k], v = String(c[k]).trim(), href = safeUrl(m.url(v));
-        const shown = k === "shopee_shop" ? "前往賣場" : v.replace(/^https?:\/\/(www\.)?/, "");
+        const shown = k === "shopee_shop" ? "看所有商品、追蹤賣場" : v.replace(/^https?:\/\/(www\.)?/, "");
         return `<a class="contact" href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
           <span class="c-icon" style="background:${m.color}">${esc(m.icon)}</span>
           <span class="c-text"><b>${esc(m.label)}</b><span>${esc(shown)}</span></span>
@@ -541,6 +542,7 @@
       ${n("shopee") ? link("蝦皮好物", "shopee", "", n("shopee")) : ""}
       ${n("seven") ? link("7-Eleven 好物", "seven", "", n("seven")) : ""}
       ${cats.length ? `<hr><h4>分類</h4>${cats.map(c => link(c, "all", c, state.items.filter(i => i.category === c).length)).join("")}` : ""}
+      ${state.contact && state.contact.shopee_shop ? `<hr><a href="${esc(safeUrl(state.contact.shopee_shop))}" target="_blank" rel="noopener noreferrer" data-ext>逛我的蝦皮賣場<small>↗</small></a>` : ""}
       <hr>
       <a href="#/about" data-page>關於我們<small>→</small></a>
       <a href="#/contact" data-page>聯絡方式<small>→</small></a>`;
@@ -556,6 +558,7 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("menu").hidden) { toggleMenu(false); $("menu-btn").focus(); } });
   $("menu").addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
+    if (a.hasAttribute("data-ext")) { toggleMenu(false); return; }
     e.preventDefault(); toggleMenu(false);
     if (a.hasAttribute("data-page")) { location.hash = a.getAttribute("href"); return; }
     goList(a.dataset.store, a.dataset.cat);
@@ -577,6 +580,7 @@
     .then(data => {
       if (data.title) document.title = state.siteTitle = data.title;
       state.about = data.about; state.contact = data.contact;
+      if (data.contact && data.contact.shopee_shop) { $("f-shop").href = safeUrl(data.contact.shopee_shop); $("f-shop").hidden = false; }
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
       setCounts(); renderChips(); render(); renderMenu(); route();
     })
