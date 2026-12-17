@@ -1,5 +1,17 @@
 {
   "title": "小電鋪 Good Shopping",
+  "about": [
+    "小電鋪 Good Shopping 是一間小小的線上店鋪，整理我在蝦皮與 7-Eleven 上架的商品。",
+    "目前以電腦硬體裝修檢定相關的材料與書籍為主，我自己也考過硬體裝修乙級，知道準備考試需要什麼。",
+    "每項商品都有詳細說明，點進去就能直接前往平台購買；有任何問題都歡迎聯絡我。"
+  ],
+  "contact": {
+    "line": "",
+    "email": "",
+    "instagram": "",
+    "facebook": "",
+    "shopee_shop": ""
+  },
   "items": [
     {
       "id": "hw-repair-station1",
