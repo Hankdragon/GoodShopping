@@ -151,7 +151,8 @@
     display: grid; place-items: center;
     font-size: 40px; font-weight: 700; color: var(--muted);
   }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb { position: relative; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
   .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
   .badge { color: #fff; border-radius: 6px; padding: 2px 7px; font-weight: 700; font-size: 12px; }
@@ -177,7 +178,8 @@
     background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; display: grid; place-items: center; aspect-ratio: 4 / 3; font-size: 64px;
   }
-  .d-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .d-img { position: relative; }
+  .d-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
   .d-info { display: grid; gap: 12px; align-content: start; }
   .d-name { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.4; }
   .d-price { font-size: 26px; font-weight: 800; margin: 0; }
