@@ -15,46 +15,6 @@
   },
   "items": [
     {
-      "id": "hw-repair-station1",
-      "name": "(最新 Type-C 藍牙版) 硬體裝修乙級 第一站電路範本",
-      "store": "shopee",
-      "category": "考證材料",
-      "price": "NT$ 499",
-      "note": "第六版成品範本，美觀乾淨、簡潔電路，符合考試要求（無考試 IC）。本人已於 114-11-26 考過。",
-      "url": "https://tw.shp.ee/VbKWKKF5",
-      "image": "images/hw-repair-station1-v2.jpg",
-      "details": [
-        "(最新 Type-C 藍牙版) 硬體裝修乙級 第一站電路範本，第六版（113/1/1）。",
-        "成品範本，美觀乾淨、簡潔電路，採用與課本不同的焊法，符合考試要求。",
-        "請安心，電路符合考試要求。",
-        "!本人已於 114-11-26 考過。",
-        "!方便的話請提前一個禮拜告知，感謝您的配合！",
-        "※ 不含考試 IC。"
-      ]
-    },
-    {
-      "id": "hw-repair-theory-book",
-      "name": "台科大 電腦硬體裝修 丙/乙級 學科（二手，接近全新）",
-      "store": "shopee",
-      "category": "考證材料",
-      "price": "",
-      "note": "二手書接近全新。台科大出版，學科題庫工作項目解析，最新第 14 版。",
-      "url": "https://tw.shp.ee/QgvXmxMB",
-      "image": "images/hw-repair-theory-book.jpg",
-      "details": [
-        "!二手書，接近全新。",
-        "台科大出版（AG223）《新時代 丙級技能檢定 電腦硬體裝修 學科題庫工作項目解析》，最新版第 14 版，北科大檢定研究室編著。",
-        "含資訊類與技能檢定共用項：職業安全衛生、工作倫理與職業道德、環境保護、節能減碳。",
-        "附 MOSME 行動學習一點通（學科、診斷、擬真）。"
-      ],
-      "also": [
-        {
-          "store": "seven",
-          "url": "https://myship.7-11.com.tw/general/detail/GM2612171356949"
-        }
-      ]
-    },
-    {
       "id": "desk-pet",
       "name": "桌面寵物 App（Windows）",
       "store": "web",
@@ -68,6 +28,322 @@
         "!即將推出，目前為上架前版本。"
       ],
       "featured": true
+    },
+    {
+      "id": "hw-repair-theory-book",
+      "name": "台科大 電腦硬體裝修 丙/乙級 學科（二手，接近全新）",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$99 – NT$150",
+      "note": "二手書接近全新。台科大出版，學科題庫工作項目解析，最新第 14 版。",
+      "url": "https://tw.shp.ee/QgvXmxMB",
+      "image": "images/hw-repair-theory-book.jpg",
+      "details": [
+        "!二手書，接近全新。",
+        "台科大出版（AG223）《新時代 丙級技能檢定 電腦硬體裝修 學科題庫工作項目解析》，最新版第 14 版，北科大檢定研究室編著。",
+        "含資訊類與技能檢定共用項：職業安全衛生、工作倫理與職業道德、環境保護、節能減碳。",
+        "附 MOSME 行動學習一點通（學科、診斷、擬真）。",
+        "規格：丙級 NT$99、乙級 NT$150（乙級目前已售完）。"
+      ],
+      "also": [
+        {
+          "store": "seven",
+          "url": "https://myship.7-11.com.tw/general/detail/GM2612171356949"
+        }
+      ]
+    },
+    {
+      "id": "sp-22834934917",
+      "name": "小米手環貼片 悠遊卡線圈晶片（送酒精片）",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$299",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/22834934917",
+      "image": "images/shop/22834934917.jpg"
+    },
+    {
+      "id": "sp-45951976985",
+      "name": "鍍銀線（硬體裝修乙級用）",
+      "store": "shopee",
+      "category": "考證材料",
+      "price": "NT$60",
+      "note": "硬體裝修乙級術科用鍍銀線",
+      "url": "https://shopee.tw/product/471489491/45951976985",
+      "image": "images/shop/45951976985.jpg"
+    },
+    {
+      "id": "sp-56713336214",
+      "name": "PJ-301M 3.5mm 單聲道耳機插座（1 包 25 個，含螺母）",
+      "store": "shopee",
+      "category": "電子零件",
+      "price": "NT$199",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/56713336214",
+      "image": "images/shop/56713336214.jpg"
+    },
+    {
+      "id": "sp-53115887299",
+      "name": "紅米 K60 BM5M 電池保護板排線",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$99",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/53115887299",
+      "image": "images/shop/53115887299.jpg"
+    },
+    {
+      "id": "sp-47163407323",
+      "name": "DIY 手作 聲控小夜燈 IQ 燈",
+      "store": "shopee",
+      "category": "電子零件",
+      "price": "NT$199",
+      "note": "自己動手做的聲控小夜燈",
+      "url": "https://shopee.tw/product/471489491/47163407323",
+      "image": "images/shop/47163407323.jpg"
+    },
+    {
+      "id": "sp-29426958924",
+      "name": "台科大 電腦硬體裝修丙級 術科（二手，接近全新）",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$99",
+      "note": "二手書接近全新",
+      "url": "https://shopee.tw/product/471489491/29426958924",
+      "image": "images/shop/29426958924.jpg"
+    },
+    {
+      "id": "sp-24221741000",
+      "name": "基本電學 下冊（二手）",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$199",
+      "note": "二手書",
+      "url": "https://shopee.tw/product/471489491/24221741000",
+      "image": "images/shop/24221741000.jpg"
+    },
+    {
+      "id": "sp-24008514423",
+      "name": "高職 108 課綱 程式設計實習 全華（二手，接近全新）",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$199",
+      "note": "二手書接近全新",
+      "url": "https://shopee.tw/product/471489491/24008514423",
+      "image": "images/shop/24008514423.jpg"
+    },
+    {
+      "id": "sp-23134940690",
+      "name": "2N2222A TO-92 電晶體（全新原裝）",
+      "store": "shopee",
+      "category": "電子零件",
+      "price": "NT$2",
+      "note": "全新原裝功率放大電晶體",
+      "url": "https://shopee.tw/product/471489491/23134940690",
+      "image": "images/shop/23134940690.jpg"
+    },
+    {
+      "id": "sp-22271816069",
+      "name": "工業電子丙級 音樂盒範本",
+      "store": "shopee",
+      "category": "考證材料",
+      "price": "NT$199",
+      "note": "工業電子丙級術科音樂盒成品範本",
+      "url": "https://shopee.tw/product/471489491/22271816069",
+      "image": "images/shop/22271816069.jpg"
+    },
+    {
+      "id": "sp-20677102722",
+      "name": "M3×15mm 塑膠六角隔離柱（尼龍柱／支撐柱）",
+      "store": "shopee",
+      "category": "電子零件",
+      "price": "NT$1",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/20677102722",
+      "image": "images/shop/20677102722.jpg"
+    },
+    {
+      "id": "sp-28762058687",
+      "name": "AirPods Pro 1/2 耳機保護殼（小黃人／貓／恐龍等造型）",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$99",
+      "note": "多種可愛造型可選",
+      "url": "https://shopee.tw/product/471489491/28762058687",
+      "image": "images/shop/28762058687.jpg"
+    },
+    {
+      "id": "hw-repair-station1",
+      "name": "(最新 Type-C 藍牙版) 硬體裝修乙級 第一站電路範本",
+      "store": "shopee",
+      "category": "考證材料",
+      "price": "NT$499",
+      "note": "第六版成品範本，美觀乾淨、簡潔電路，符合考試要求（無考試 IC）。本人已於 114-11-26 考過。",
+      "url": "https://tw.shp.ee/VbKWKKF5",
+      "image": "images/hw-repair-station1-v2.jpg",
+      "details": [
+        "(最新 Type-C 藍牙版) 硬體裝修乙級 第一站電路範本，第六版（113/1/1）。",
+        "成品範本，美觀乾淨、簡潔電路，採用與課本不同的焊法，符合考試要求。",
+        "請安心，電路符合考試要求。",
+        "!本人已於 114-11-26 考過。",
+        "!方便的話請提前一個禮拜告知，感謝您的配合！",
+        "※ 不含考試 IC。"
+      ],
+      "soldout": true
+    },
+    {
+      "id": "sp-26395931154",
+      "name": "小米手環 10 Pro 官方標配 銀色（陸版，全新）",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$2,000",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/26395931154",
+      "image": "images/shop/26395931154.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-56413259460",
+      "name": "工業電子丙級 術科 音樂盒測試台（全新）",
+      "store": "shopee",
+      "category": "考證材料",
+      "price": "NT$350",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/56413259460",
+      "image": "images/shop/56413259460.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-49418424682",
+      "name": "寶工 ProsKit 工具包（二手）",
+      "store": "shopee",
+      "category": "工具",
+      "price": "NT$199",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/49418424682",
+      "image": "images/shop/49418424682.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-42707700485",
+      "name": "Arduino 開發板控制器（ATMEGA328）",
+      "store": "shopee",
+      "category": "電子零件",
+      "price": "NT$149",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/42707700485",
+      "image": "images/shop/42707700485.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-41773023065",
+      "name": "寶工 CP-333 6P/8P 網路壓線鉗",
+      "store": "shopee",
+      "category": "工具",
+      "price": "NT$199",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/41773023065",
+      "image": "images/shop/41773023065.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-41400769337",
+      "name": "羅技 LIFT for Business 垂直滑鼠 石墨灰（全新未拆）",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$1,700",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/41400769337",
+      "image": "images/shop/41400769337.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-41209019230",
+      "name": "台科大 電子學（電子概論、電子學概要）全新",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$299",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/41209019230",
+      "image": "images/shop/41209019230.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-29641924938",
+      "name": "台科大 電機與電子群總複習講義 微處理機",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$199",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/29641924938",
+      "image": "images/shop/29641924938.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-29364618104",
+      "name": "基本電學與實習 統測總複習",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$199",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/29364618104",
+      "image": "images/shop/29364618104.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-24558514098",
+      "name": "基本電學 上冊（二手 8/9 成新）",
+      "store": "shopee",
+      "category": "書籍",
+      "price": "NT$299",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/24558514098",
+      "image": "images/shop/24558514098.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-24374853279",
+      "name": "ADATA 64GB C008 隨身碟（全新）",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$199",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/24374853279",
+      "image": "images/shop/24374853279.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-23346726904",
+      "name": "工業電子丙級 術科 音樂盒板子",
+      "store": "shopee",
+      "category": "考證材料",
+      "price": "NT$35",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/23346726904",
+      "image": "images/shop/23346726904.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-22334931976",
+      "name": "電木洞洞板 125×75mm（14×24 孔，萬用電路板）",
+      "store": "shopee",
+      "category": "電子零件",
+      "price": "NT$8",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/22334931976",
+      "image": "images/shop/22334931976.jpg",
+      "soldout": true
+    },
+    {
+      "id": "sp-22272298009",
+      "name": "工業電子丙級 術科 音樂盒材料（112 年）",
+      "store": "shopee",
+      "category": "考證材料",
+      "price": "NT$80",
+      "note": "",
+      "url": "https://shopee.tw/product/471489491/22272298009",
+      "image": "images/shop/22272298009.jpg",
+      "soldout": true
     }
   ]
 }
