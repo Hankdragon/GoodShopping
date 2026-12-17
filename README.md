@@ -1,4 +1,4 @@
-# Good_Shopping
+# Good_Shopping（小電舖）
 
 蝦皮與 7-Eleven 的好物購物連結頁。
 
