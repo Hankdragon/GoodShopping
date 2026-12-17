@@ -3,13 +3,13 @@
   "subtitle": "我精選的蝦皮與 7-Eleven 好物，點了就能直接去買",
   "items": [
     {
-      "name": "蝦皮推薦好物",
+      "name": "(最新 Type-C 藍牙版) 硬體裝修乙級 第一站電路範本",
       "store": "shopee",
-      "category": "精選",
-      "price": "",
-      "note": "點進去看商品詳情與最新價格",
+      "category": "考證材料",
+      "price": "NT$ 499",
+      "note": "第六版成品範本，美觀乾淨、簡潔電路，符合考試要求（無考試 IC）。本人已於 114-11-26 考過。",
       "url": "https://tw.shp.ee/VbKWKKF5",
-      "image": ""
+      "image": "images/hw-repair-station1.jpg"
     },
     {
       "name": "範例商品：7-11 好物 A",
