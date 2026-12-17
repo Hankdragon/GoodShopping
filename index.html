@@ -115,9 +115,41 @@
   .note { margin: 0; color: var(--muted); font-size: 14px; }
   .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; }
   .price { font-weight: 700; }
-  .go { border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .go { border-radius: 999px; background: var(--text) !important; color: var(--bg) !important; padding: 7px 12px; font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
   .go.shopee { background: var(--shopee); }
   .go.seven { background: var(--seven); }
+
+  /* detail view */
+  .detail { padding: 20px 0 8px; }
+  .back {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .d-top { display: grid; gap: 20px; margin-top: 16px; }
+  @media (min-width: 720px) { .d-top { grid-template-columns: 1.1fr 1fr; align-items: start; } }
+  .d-img {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: grid; place-items: center; aspect-ratio: 4 / 3; font-size: 64px;
+  }
+  .d-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .d-info { display: grid; gap: 12px; align-content: start; }
+  .d-name { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.4; }
+  .d-price { font-size: 26px; font-weight: 800; margin: 0; }
+  .d-buy {
+    display: block; text-align: center; text-decoration: none; color: #fff;
+    border-radius: 14px; padding: 14px 16px; font-weight: 800; font-size: 17px;
+  }
+  .d-buy.shopee { background: var(--shopee); }
+  .d-buy.seven { background: var(--seven); }
+  .d-hint { margin: 0; color: var(--muted); font-size: 13px; }
+  .d-desc {
+    margin-top: 24px; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 18px 8px;
+  }
+  .d-desc h3 { margin: 0 0 10px; font-size: 17px; }
+  .d-desc p { margin: 0 0 10px; line-height: 1.8; }
+  .d-desc .hl { font-weight: 700; color: var(--shopee); }
+  .detail[data-store="seven"] .d-desc .hl { color: var(--seven); }
 
   .empty { text-align: center; color: var(--muted); padding: 48px 0; }
   .site-footer {
@@ -143,6 +175,7 @@
 </head>
 <body>
 <div class="wrap" id="top">
+  <div id="list-view">
   <header>
     <h1 id="title">Good Shopping 好物推薦</h1>
     <p class="subtitle" id="subtitle"></p>
@@ -160,6 +193,9 @@
 
   <main class="grid" id="grid" aria-live="polite"></main>
   <p class="empty" id="empty" hidden>找不到符合的商品</p>
+  </div>
+
+  <section class="detail" id="detail" hidden></section>
 
   <footer class="site-footer">
     <div>
@@ -169,7 +205,7 @@
     <nav class="f-links" aria-label="頁尾連結">
       <a href="#" data-goto="shopee">看蝦皮好物</a>
       <a href="#" data-goto="seven">看 7-Eleven 好物</a>
-      <a href="#top">回到頂端 ↑</a>
+      <a href="#" id="to-top">回到頂端 ↑</a>
     </nav>
     <p class="f-note">
       本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面，部分為推廣連結，透過連結購買不會讓你多付任何費用。<br>
@@ -184,7 +220,7 @@
     shopee: { label: "蝦皮", button: "去蝦皮買" },
     seven:  { label: "7-Eleven", button: "去 7-11 買" }
   };
-  const state = { items: [], store: "all", category: "全部", q: "" };
+  const state = { items: [], store: "all", category: "全部", q: "", listScroll: 0, siteTitle: document.title };
   const $ = (id) => document.getElementById(id);
 
   function esc(s) {
@@ -215,18 +251,60 @@
       const thumb = i.image
         ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}" loading="lazy">`
         : "🛍️";
-      return `<a class="card" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer sponsored">
+      return `<a class="card" href="#/item/${encodeURIComponent(i.id)}">
         <div class="thumb">${thumb}</div>
         <div class="body">
           <div class="meta"><span class="badge ${esc(i.store)}">${esc(s.label)}</span>${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
           <p class="name">${esc(i.name)}</p>
           ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
-          <div class="foot"><span class="price">${esc(i.price || "")}</span><span class="go ${esc(i.store)}">${esc(s.button)} →</span></div>
+          <div class="foot"><span class="price">${esc(i.price || "")}</span><span class="go">看詳情 →</span></div>
         </div>
       </a>`;
     }).join("");
     $("empty").hidden = list.length > 0;
   }
+
+  function renderDetail(i) {
+    const s = STORES[i.store] || { label: i.store, button: "前往購買" };
+    const details = Array.isArray(i.details) ? i.details : (i.details ? String(i.details).split("\n") : (i.note ? [i.note] : []));
+    const para = details.filter(t => t.trim()).map(t =>
+      t.startsWith("!") ? `<p class="hl">${esc(t.slice(1).trim())}</p>` : `<p>${esc(t)}</p>`
+    ).join("");
+    const d = $("detail");
+    d.dataset.store = i.store;
+    d.innerHTML = `
+      <button class="back" id="back">← 回商品列表</button>
+      <div class="d-top">
+        <div class="d-img">${i.image ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}">` : "🛍️"}</div>
+        <div class="d-info">
+          <div class="meta"><span class="badge ${esc(i.store)}">${esc(s.label)}</span>${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+          <h2 class="d-name">${esc(i.name)}</h2>
+          ${i.price ? `<p class="d-price">${esc(i.price)}</p>` : ""}
+          <a class="d-buy ${esc(i.store)}" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer sponsored">${esc(s.button)} →</a>
+          <p class="d-hint">價格、庫存與優惠以${esc(s.label)}頁面顯示為準</p>
+        </div>
+      </div>
+      ${para ? `<section class="d-desc"><h3>商品說明</h3>${para}</section>` : ""}`;
+    $("back").addEventListener("click", () => { location.hash = ""; });
+    document.title = `${i.name}｜${state.siteTitle}`;
+  }
+
+  function route() {
+    const m = location.hash.match(/^#\/item\/(.+)$/);
+    const item = m && state.items.find(i => i.id === decodeURIComponent(m[1]));
+    if (item) {
+      if (!$("list-view").hidden) state.listScroll = window.scrollY;
+      renderDetail(item);
+      $("list-view").hidden = true; $("detail").hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      const wasDetail = !$("detail").hidden;
+      $("detail").hidden = true; $("list-view").hidden = false;
+      document.title = state.siteTitle;
+      if (wasDetail) window.scrollTo(0, state.listScroll);
+    }
+  }
+  window.addEventListener("hashchange", route);
 
   function setCounts() {
     $("c-all").textContent = state.items.length;
@@ -246,8 +324,10 @@
   });
   $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
   $("year").textContent = new Date().getFullYear();
+  $("to-top").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   document.querySelectorAll("[data-goto]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
+    if (location.hash) location.hash = "";
     document.querySelector(`.tab[data-store="${a.dataset.goto}"]`).click();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
@@ -255,10 +335,10 @@
   fetch("links.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
-      if (data.title) { $("title").textContent = data.title; document.title = data.title; }
+      if (data.title) { $("title").textContent = data.title; document.title = state.siteTitle = data.title; }
       $("subtitle").textContent = data.subtitle || "";
-      state.items = Array.isArray(data.items) ? data.items : [];
-      setCounts(); renderChips(); render();
+      state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
+      setCounts(); renderChips(); render(); route();
     })
     .catch(() => { $("empty").textContent = "商品清單載入失敗，請稍後再試"; $("empty").hidden = false; });
 </script>
