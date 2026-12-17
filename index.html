@@ -233,12 +233,28 @@
   }
 
   /* ---------- about / contact pages ---------- */
-  .page { padding: 6px 0 8px; max-width: 720px; }
+  .page { padding: 6px 0 8px; max-width: 760px; }
   .page h2 { margin: 8px 0 16px; font-size: clamp(22px, 5.5vw, 30px); }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
   .panel p { margin: 0 0 12px; line-height: 1.9; }
   .panel p:last-child { margin-bottom: 0; }
+  .page-lead { margin: -6px 0 22px; color: var(--muted); }
+  .c-group { margin: 22px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
   .contacts { display: grid; gap: 10px; }
+  @media (min-width: 720px) { .contacts.two { grid-template-columns: 1fr 1fr; } }
+  .c-icon svg { width: 22px; height: 22px; }
+  .c-actions { margin-left: auto; display: flex; gap: 6px; flex: none; }
+  @media (max-width: 519px) {
+    .contact:has(.c-actions) { flex-wrap: wrap; }
+    .contact .c-actions { width: calc(100% - 56px); margin-left: 56px; }
+    .contact .c-actions .c-btn { flex: 1; text-align: center; }
+  }
+  .c-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .c-btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
   .contact {
     display: flex; align-items: center; gap: 14px; padding: 14px 16px;
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -266,6 +282,9 @@
     padding: 9px 16px; border-radius: 999px;
   }
   .f-shop-btn:hover { filter: brightness(1.05); }
+  .f-shop-btn.seven { background: var(--seven); }
+  .f-shops { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 719px) { .f-shops { justify-content: center; } }
   .f-cols { display: contents; }
   @media (max-width: 719px) {
     .f-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; }
@@ -334,7 +353,10 @@
     <div class="f-main">
       <div class="f-brand">
         <img src="images/logo-full-v2.png" alt="小電鋪 Good Shopping™" width="760" height="589" loading="lazy">
-        <a class="f-shop-btn" id="f-shop" href="#" target="_blank" rel="noopener noreferrer" hidden>逛蝦皮賣場 ↗</a>
+        <div class="f-shops">
+          <a class="f-shop-btn" id="f-shop" href="#" target="_blank" rel="noopener noreferrer" hidden>蝦皮賣場 ↗</a>
+          <a class="f-shop-btn seven" id="f-myship" href="#" target="_blank" rel="noopener noreferrer" hidden>7-11 賣貨便 ↗</a>
+        </div>
       </div>
       <div class="f-cols">
         <nav class="f-col" aria-label="逛逛">
@@ -345,11 +367,12 @@
             <li><a href="#" data-goto="seven">7-Eleven 好物</a></li>
           </ul>
         </nav>
-        <nav class="f-col" aria-label="關於">
-          <h4>關於</h4>
+        <nav class="f-col" aria-label="資訊">
+          <h4>資訊</h4>
           <ul>
             <li><a href="#/about">關於我們</a></li>
             <li><a href="#/contact">聯絡方式</a></li>
+            <li id="f-mail-li" hidden><a href="#" id="f-mail">寄信給我</a></li>
           </ul>
         </nav>
       </div>
@@ -510,20 +533,47 @@
       document.title = `關於我們｜${state.siteTitle}`;
     } else {
       const c = state.contact || {};
-      const rows = Object.keys(CONTACTS).filter(k => String(c[k] || "").trim()).map(k => {
-        const m = CONTACTS[k], v = String(c[k]).trim();
-        const href = k === "email" ? (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v) ? `mailto:${v}` : "#") : safeUrl(m.url(v));
-        const shown = k === "shopee_shop" ? "看所有商品，或按「聊聊」直接詢問" : k === "myship" ? "看我在賣貨便上的賣場，超商取貨更方便" : v.replace(/^https?:\/\/(www\.)?/, "");
-        return `<a class="contact" href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
+      const has = k => String(c[k] || "").trim();
+      const MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+      const direct = [];
+      if (has("email") && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(c.email.trim())) {
+        const v = c.email.trim();
+        direct.push(`<div class="contact">
+          <span class="c-icon" style="background:var(--text);color:var(--bg)">${MAIL}</span>
+          <span class="c-text"><b>Email</b><span>${esc(v)}</span></span>
+          <span class="c-actions">
+            <button class="c-btn" type="button" data-copy="${esc(v)}">複製</button>
+            <a class="c-btn primary" href="mailto:${esc(v)}">寄信</a>
+          </span></div>`);
+      }
+      ["line", "instagram", "facebook"].filter(has).forEach(k => {
+        const m = CONTACTS[k], v = c[k].trim();
+        direct.push(`<a class="contact" href="${esc(safeUrl(m.url(v)))}" target="_blank" rel="noopener noreferrer">
           <span class="c-icon" style="background:${m.color}">${esc(m.icon)}</span>
-          <span class="c-text"><b>${esc(m.label)}</b><span>${esc(shown)}</span></span>
+          <span class="c-text"><b>${esc(m.label)}</b><span>${esc(v.replace(/^https?:\/\/(www\.)?/, ""))}</span></span>
+          <span class="arrow" aria-hidden="true">${ARROW}</span></a>`);
+      });
+      const SHOPS = {
+        shopee_shop: { title: "蝦皮賣場", desc: "看所有商品，或按「聊聊」直接詢問" },
+        myship:      { title: "7-11 賣貨便", desc: "超商取貨，在賣場留言或下單" }
+      };
+      const shops = Object.keys(SHOPS).filter(has).map(k => {
+        const m = CONTACTS[k];
+        return `<a class="contact" href="${esc(safeUrl(c[k].trim()))}" target="_blank" rel="noopener noreferrer">
+          <span class="c-icon" style="background:${m.color}">${esc(m.icon)}</span>
+          <span class="c-text"><b>${esc(SHOPS[k].title)}</b><span>${esc(SHOPS[k].desc)}</span></span>
           <span class="arrow" aria-hidden="true">${ARROW}</span></a>`;
-      }).join("");
+      });
       pg.innerHTML = `${back}<h2>聯絡方式</h2>
-        <div class="contacts">${rows}
-          ${c.shopee_shop ? "" : `<div class="contact"><span class="c-icon" style="background:var(--shopee)">蝦</span>
-                <span class="c-text"><b>蝦皮聊聊</b><span style="white-space:normal">在任一商品的蝦皮頁面按「聊聊」即可直接詢問</span></span></div>`}
-        </div>`;
+        <p class="page-lead">有任何商品問題都歡迎聯絡我，也可以直接在購物平台上詢問。</p>
+        ${direct.length ? `<h3 class="c-group">直接聯絡</h3><div class="contacts">${direct.join("")}</div>` : ""}
+        ${shops.length ? `<h3 class="c-group">購物平台</h3><div class="contacts two">${shops.join("")}</div>`
+          : `<h3 class="c-group">購物平台</h3><div class="contacts"><div class="contact"><span class="c-icon" style="background:var(--shopee)">蝦</span>
+              <span class="c-text"><b>蝦皮聊聊</b><span>在任一商品的蝦皮頁面按「聊聊」即可直接詢問</span></span></div></div>`}`;
+      pg.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); toast("已複製 Email"); }
+        catch { toast(b.dataset.copy); }
+      }));
       document.title = `聯絡方式｜${state.siteTitle}`;
     }
     pg.querySelector("[data-home]").addEventListener("click", () => { location.hash = ""; });
@@ -596,7 +646,9 @@
       ${n("shopee") ? link("蝦皮好物", "shopee", "", n("shopee")) : ""}
       ${n("seven") ? link("7-Eleven 好物", "seven", "", n("seven")) : ""}
       ${cats.length ? `<hr><h4>分類</h4>${cats.map(c => link(c, "all", c, state.items.filter(i => i.category === c).length)).join("")}` : ""}
-      ${state.contact && state.contact.shopee_shop ? `<hr><a href="${esc(safeUrl(state.contact.shopee_shop))}" target="_blank" rel="noopener noreferrer" data-ext>逛我的蝦皮賣場<small>↗</small></a>` : ""}
+      ${state.contact && (state.contact.shopee_shop || state.contact.myship) ? `<hr><h4>我的賣場</h4>` : ""}
+      ${state.contact && state.contact.shopee_shop ? `<a href="${esc(safeUrl(state.contact.shopee_shop))}" target="_blank" rel="noopener noreferrer" data-ext>蝦皮賣場<small>↗</small></a>` : ""}
+      ${state.contact && state.contact.myship ? `<a href="${esc(safeUrl(state.contact.myship))}" target="_blank" rel="noopener noreferrer" data-ext>7-11 賣貨便<small>↗</small></a>` : ""}
       <hr>
       <a href="#/about" data-page>關於我們<small>→</small></a>
       <a href="#/contact" data-page>聯絡方式<small>→</small></a>`;
@@ -634,7 +686,10 @@
     .then(data => {
       if (data.title) document.title = state.siteTitle = data.title;
       state.about = data.about; state.contact = data.contact;
-      if (data.contact && data.contact.shopee_shop) { $("f-shop").href = safeUrl(data.contact.shopee_shop); $("f-shop").hidden = false; }
+      const ct = data.contact || {};
+      if (ct.shopee_shop) { $("f-shop").href = safeUrl(ct.shopee_shop); $("f-shop").hidden = false; }
+      if (ct.myship) { $("f-myship").href = safeUrl(ct.myship); $("f-myship").hidden = false; }
+      if (ct.email && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(ct.email.trim())) { $("f-mail").href = `mailto:${ct.email.trim()}`; $("f-mail-li").hidden = false; }
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
       setCounts(); renderChips(); render(); renderMenu(); route();
     })
