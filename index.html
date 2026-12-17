@@ -144,7 +144,7 @@
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
   .card:active { transform: translateY(-1px); }
   .thumb { position: relative; aspect-ratio: 1 / 1; background: #fff; border-bottom: 1px solid var(--line); display: grid; place-items: center; font-size: 40px; }
-  .thumb img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   @media (min-width: 720px) { .body { padding: 14px 16px 16px; } }
   .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); min-width: 0; }
@@ -192,7 +192,7 @@
     overflow: hidden; display: grid; place-items: center; aspect-ratio: 1 / 1; font-size: 64px; box-shadow: var(--shadow);
   }
   @media (min-width: 760px) { .d-img { position: sticky; top: 16px; } }
-  .d-img img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
+  .d-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .d-info { display: grid; gap: 14px; align-content: start; }
   .d-name { margin: 0; font-size: clamp(20px, 5.2vw, 28px); line-height: 1.4; letter-spacing: .01em; }
   .d-price { font-size: 28px; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
