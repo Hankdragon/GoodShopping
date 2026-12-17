@@ -3,21 +3,12 @@
   "subtitle": "我精選的蝦皮與 7-Eleven 好物，點了就能直接去買",
   "items": [
     {
-      "name": "範例商品：蝦皮好物 A",
+      "name": "蝦皮推薦好物",
       "store": "shopee",
-      "category": "生活用品",
-      "price": "NT$ 199",
-      "note": "把這筆換成你的蝦皮商品連結",
-      "url": "https://shopee.tw/",
-      "image": ""
-    },
-    {
-      "name": "範例商品：蝦皮好物 B",
-      "store": "shopee",
-      "category": "3C 配件",
-      "price": "NT$ 349",
-      "note": "image 欄位可放商品圖片網址",
-      "url": "https://shopee.tw/",
+      "category": "精選",
+      "price": "",
+      "note": "點進去看商品詳情與最新價格",
+      "url": "https://tw.shp.ee/VbKWKKF5",
       "image": ""
     },
     {
