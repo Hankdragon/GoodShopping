@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Shopping 好物推薦</title>
-<meta name="description" content="精選蝦皮與 7-Eleven 購物連結">
+<meta name="description" content="精選蝦皮與 7-Eleven 好物推薦，每項商品都有詳細說明，點了就能直接去買。">
+<link rel="canonical" href="https://hankdragon.github.io/Good_Shopping/">
+<meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Good Shopping 好物推薦">
+<meta property="og:title" content="Good Shopping 好物推薦">
+<meta property="og:description" content="精選蝦皮與 7-Eleven 好物推薦，點了就能直接去買。">
+<meta property="og:url" content="https://hankdragon.github.io/Good_Shopping/">
+<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #f7f5f2;
@@ -151,6 +166,30 @@
   .d-desc .hl { font-weight: 700; color: var(--shopee); }
   .detail[data-store="seven"] .d-desc .hl { color: var(--seven); }
 
+  .card .name { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .thumb { background: #fff; }
+  .d-actions { display: flex; gap: 8px; }
+  .d-actions .d-buy { flex: 1; }
+  .d-share {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 14px; padding: 0 16px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .related { margin-top: 28px; }
+  .related h3 { margin: 0 0 4px; font-size: 17px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20;
+  }
+  .toast.show { opacity: 1; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--seven-accent); outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+
   .empty { text-align: center; color: var(--muted); padding: 48px 0; }
   .site-footer {
     margin-top: 48px;
@@ -191,11 +230,12 @@
     <div class="chips" id="chips"></div>
   </div>
 
-  <main class="grid" id="grid" aria-live="polite"></main>
+  <main class="grid" id="grid" aria-live="polite"><p class="empty" style="grid-column:1/-1">載入中…</p></main>
   <p class="empty" id="empty" hidden>找不到符合的商品</p>
   </div>
 
   <section class="detail" id="detail" hidden></section>
+  <noscript><p class="empty">請開啟 JavaScript 以瀏覽商品。</p></noscript>
 
   <footer class="site-footer">
     <div>
@@ -214,6 +254,7 @@
     <p class="f-copy">© <span id="year"></span> Good Shopping</p>
   </footer>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
   const STORES = {
@@ -244,12 +285,17 @@
     const list = state.items.filter(i =>
       (state.store === "all" || i.store === state.store) &&
       (state.category === "全部" || i.category === state.category) &&
-      (!q || `${i.name} ${i.note || ""} ${i.category || ""}`.toLowerCase().includes(q))
+      (!q || `${i.name} ${i.note || ""} ${i.category || ""} ${[].concat(i.details || []).join(" ")}`.toLowerCase().includes(q))
     );
-    $("grid").innerHTML = list.map(i => {
+    $("grid").innerHTML = list.map(cardHtml).join("");
+    $("empty").hidden = list.length > 0;
+  }
+
+  function cardHtml(i) {
+    {
       const s = STORES[i.store] || { label: i.store, button: "前往購買" };
       const thumb = i.image
-        ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}" loading="lazy">`
+        ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}" loading="lazy" decoding="async" width="400" height="300">`
         : "🛍️";
       return `<a class="card" href="#/item/${encodeURIComponent(i.id)}">
         <div class="thumb">${thumb}</div>
@@ -260,8 +306,7 @@
           <div class="foot"><span class="price">${esc(i.price || "")}</span><span class="go">看詳情 →</span></div>
         </div>
       </a>`;
-    }).join("");
-    $("empty").hidden = list.length > 0;
+    }
   }
 
   function renderDetail(i) {
@@ -270,6 +315,8 @@
     const para = details.filter(t => t.trim()).map(t =>
       t.startsWith("!") ? `<p class="hl">${esc(t.slice(1).trim())}</p>` : `<p>${esc(t)}</p>`
     ).join("");
+    const others = state.items.filter(x => x !== i);
+    const related = [...others.filter(x => x.store === i.store), ...others.filter(x => x.store !== i.store)].slice(0, 4);
     const d = $("detail");
     d.dataset.store = i.store;
     d.innerHTML = `
@@ -280,13 +327,45 @@
           <div class="meta"><span class="badge ${esc(i.store)}">${esc(s.label)}</span>${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
           <h2 class="d-name">${esc(i.name)}</h2>
           ${i.price ? `<p class="d-price">${esc(i.price)}</p>` : ""}
-          <a class="d-buy ${esc(i.store)}" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer sponsored">${esc(s.button)} →</a>
+          <div class="d-actions">
+            <a class="d-buy ${esc(i.store)}" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer sponsored">${esc(s.button)} →</a>
+            <button class="d-share" id="share" aria-label="分享這個商品">分享</button>
+          </div>
           <p class="d-hint">價格、庫存與優惠以${esc(s.label)}頁面顯示為準</p>
         </div>
       </div>
-      ${para ? `<section class="d-desc"><h3>商品說明</h3>${para}</section>` : ""}`;
+      ${para ? `<section class="d-desc"><h3>商品說明</h3>${para}</section>` : ""}
+      ${related.length ? `<section class="related"><h3>其他好物</h3><div class="grid">${related.map(cardHtml).join("")}</div></section>` : ""}`;
     $("back").addEventListener("click", () => { location.hash = ""; });
+    $("share").addEventListener("click", async () => {
+      const url = location.href;
+      try {
+        if (navigator.share) { await navigator.share({ title: i.name, url }); return; }
+        await navigator.clipboard.writeText(url); toast("已複製商品連結");
+      } catch (e) { if (e && e.name !== "AbortError") toast("無法分享，請直接複製網址"); }
+    });
+    setJsonLd(i);
     document.title = `${i.name}｜${state.siteTitle}`;
+  }
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  function setJsonLd(i) {
+    let el = document.getElementById("ld");
+    if (!i) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ld"; document.head.appendChild(el); }
+    const price = String(i.price || "").replace(/[^\d.]/g, "");
+    const data = {
+      "@context": "https://schema.org", "@type": "Product", name: i.name,
+      description: [].concat(i.details || i.note || []).map(t => String(t).replace(/^!\s*/, "")).join(" "),
+      category: i.category || undefined,
+      image: i.image ? safeUrl(i.image) : undefined,
+      offers: price ? { "@type": "Offer", price, priceCurrency: "TWD", url: safeUrl(i.url) } : undefined
+    };
+    el.textContent = JSON.stringify(data);
   }
 
   function route() {
@@ -301,6 +380,7 @@
       const wasDetail = !$("detail").hidden;
       $("detail").hidden = true; $("list-view").hidden = false;
       document.title = state.siteTitle;
+      setJsonLd(null);
       if (wasDetail) window.scrollTo(0, state.listScroll);
     }
   }
@@ -310,6 +390,12 @@
     $("c-all").textContent = state.items.length;
     $("c-shopee").textContent = state.items.filter(i => i.store === "shopee").length;
     $("c-seven").textContent = state.items.filter(i => i.store === "seven").length;
+    ["shopee", "seven"].forEach(st => {
+      const has = state.items.some(i => i.store === st);
+      document.querySelector(`.tab[data-store="${st}"]`).hidden = !has;
+      const f = document.querySelector(`[data-goto="${st}"]`); if (f) f.hidden = !has;
+    });
+    if (!state.items.length) $("empty").textContent = "商品整理中，敬請期待！";
   }
 
   document.querySelector(".tabs").addEventListener("click", e => {
@@ -340,7 +426,7 @@
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
       setCounts(); renderChips(); render(); route();
     })
-    .catch(() => { $("empty").textContent = "商品清單載入失敗，請稍後再試"; $("empty").hidden = false; });
+    .catch(() => { $("grid").innerHTML = ""; $("empty").textContent = "商品清單載入失敗，請稍後再試"; $("empty").hidden = false; });
 </script>
 </body>
 </html>

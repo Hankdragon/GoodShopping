@@ -19,26 +19,6 @@
         "!方便的話請提前一個禮拜告知，感謝您的配合！",
         "※ 不含考試 IC。"
       ]
-    },
-    {
-      "id": "sample-7-11-1",
-      "name": "範例商品：7-11 好物 A",
-      "store": "seven",
-      "category": "零食飲料",
-      "price": "NT$ 120",
-      "note": "把這筆換成你的 7-Eleven 商品連結",
-      "url": "https://shopping.7-11.com.tw/",
-      "image": ""
-    },
-    {
-      "id": "sample-7-11-2",
-      "name": "範例商品：7-11 好物 B",
-      "store": "seven",
-      "category": "生活用品",
-      "price": "NT$ 259",
-      "note": "賣貨便的連結也可以放在這裡",
-      "url": "https://myship.7-11.com.tw/",
-      "image": ""
     }
   ]
 }
