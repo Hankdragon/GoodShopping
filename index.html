@@ -8,16 +8,16 @@
 <link rel="canonical" href="https://hankdragon.github.io/GoodShopping/">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="512x512" href="images/icon-g-512.png">
-<link rel="icon" type="image/png" sizes="32x32" href="images/icon-g-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="images/icon-g-192.png">
-<link rel="apple-touch-icon" href="images/icon-g-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/gs-icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/gs-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/gs-icon-192.png">
+<link rel="apple-touch-icon" href="images/gs-icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小電鋪 Good Shopping">
 <meta property="og:title" content="小電鋪 Good Shopping">
 <meta property="og:description" content="小電鋪 Good Shopping：蝦皮與 7-Eleven 商品。">
 <meta property="og:url" content="https://hankdragon.github.io/GoodShopping/">
-<meta property="og:image" content="https://hankdragon.github.io/GoodShopping/images/og-f.png">
+<meta property="og:image" content="https://hankdragon.github.io/GoodShopping/images/og-gs.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -33,6 +33,8 @@
     --shopee: #ee4d2d;
     --seven: #00824b;
     --seven-accent: #f47920;
+    --brand-ink: #0b1020;
+    --brand-gold: #b88a00;
     --radius: 18px;
     --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
     --shadow-hover: 0 2px 4px rgba(0,0,0,.05), 0 14px 32px rgba(0,0,0,.10);
@@ -45,6 +47,8 @@
       --muted: #a39d94;
       --line: #34312c;
       --chip: #2c2a26;
+      --brand-ink: #f2efea;
+      --brand-gold: #FFD60A;
       --shadow: none;
       --shadow-hover: 0 12px 28px rgba(0,0,0,.35);
     }
@@ -78,8 +82,18 @@
   .topbar-in { display: flex; align-items: center; gap: 16px; height: 72px; position: relative; }
   .topbar h1 { margin: 0; line-height: 0; flex: none; }
   .home { display: inline-block; border-radius: 10px; }
-  .logo { display: block; height: 44px; width: auto; }
-  @media (min-width: 720px) { .logo { height: 50px; } }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand-icon { width: 46px; height: 46px; display: block; flex: none; }
+  .brand-text { display: grid; line-height: 1; gap: 5px; }
+  .brand-zh { display: inline-flex; align-items: center; font-size: 25px; font-weight: 900; letter-spacing: .02em; color: var(--brand-ink); }
+  .bolt { width: .8em; height: .8em; margin: 0 1px; }
+  .bolt path { fill: #FFD60A; stroke: var(--brand-ink); stroke-width: 1.4; stroke-linejoin: round; }
+  .brand-en { font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .01em; color: var(--brand-ink); }
+  .brand-en b { color: var(--brand-gold); font-weight: 700; }
+  .brand-tm { align-self: flex-start; margin-left: 1px; font-size: 10px; font-weight: 700; color: var(--brand-ink); line-height: 1; }
+  .brand-lg .brand-icon { width: 56px; height: 56px; }
+  .brand-lg .brand-zh { font-size: 30px; }
+  .brand-lg .brand-en { font-size: 15px; }
   .nav-links { display: none; margin-left: auto; gap: 4px; align-items: center; }
   .nav-links a {
     color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px;
@@ -352,7 +366,7 @@
   @media (min-width: 720px) { .f-main { grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding: 40px 0 28px; } }
   .f-brand { display: grid; gap: 14px; justify-items: start; }
   @media (max-width: 719px) { .f-brand { justify-items: center; text-align: center; } }
-  .f-brand img { width: 220px; height: auto; display: block; }
+  .f-brand .brand { color: var(--text); }
   .f-shop-btn {
     display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
     background: var(--shopee); color: #fff; font-weight: 700; font-size: 14px;
@@ -396,7 +410,7 @@
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <h1><a class="home" href="./" aria-label="小電鋪 Good Shopping 首頁"><picture><source srcset="images/logo-f-dark.png" media="(prefers-color-scheme: dark)"><img class="logo" id="logo" src="images/logo-f.png" alt="小電鋪 Good Shopping™" width="1200" height="320"></picture></a></h1>
+    <h1><a class="home brand" href="./" aria-label="小電鋪 GoodShopping 首頁"><img class="brand-icon" src="images/gs-icon-192.png" alt="" width="192" height="192"><span class="brand-text"><span class="brand-zh">小<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 1 L4 13.5 H11 L9.5 23 L20.5 9.5 H13.5 Z"/></svg>鋪<sup class="brand-tm">™</sup></span><span class="brand-en"><b>Good</b>Shopping</span></span></a></h1>
     <nav class="nav-links" aria-label="主選單">
       <a href="#" data-goto="all">全部商品</a>
       <a href="#/about">關於我們</a>
@@ -439,7 +453,7 @@
   <footer class="site-footer">
     <div class="f-main">
       <div class="f-brand">
-        <picture><source srcset="images/logo-f-dark.png" media="(prefers-color-scheme: dark)"><img src="images/logo-f.png" alt="小電鋪 Good Shopping™" width="1200" height="320" loading="lazy"></picture>
+        <span class="brand brand-lg" role="img" aria-label="小電鋪 GoodShopping™"><img class="brand-icon" src="images/gs-icon-192.png" alt="" width="192" height="192"><span class="brand-text"><span class="brand-zh">小<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 1 L4 13.5 H11 L9.5 23 L20.5 9.5 H13.5 Z"/></svg>鋪<sup class="brand-tm">™</sup></span><span class="brand-en"><b>Good</b>Shopping</span></span></span>
         <div class="f-shops">
           <a class="f-shop-btn" id="f-shop" href="#" target="_blank" rel="noopener noreferrer" hidden>蝦皮賣場 ↗</a>
           <a class="f-shop-btn seven" id="f-myship" href="#" target="_blank" rel="noopener noreferrer" hidden>7-11 賣貨便 ↗</a>
