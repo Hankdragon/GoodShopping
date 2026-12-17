@@ -496,7 +496,8 @@
     email:       { label: "Email",     color: "#1f1d1a", icon: "@",  url: v => `mailto:${v}` },
     instagram:   { label: "Instagram", color: "#d62976", icon: "IG", url: v => /^https?:/.test(v) ? v : `https://instagram.com/${encodeURIComponent(v.replace(/^@/, ""))}` },
     facebook:    { label: "Facebook",  color: "#1877f2", icon: "f",  url: v => /^https?:/.test(v) ? v : `https://facebook.com/${encodeURIComponent(v)}` },
-    shopee_shop: { label: "蝦皮賣場",   color: "#ee4d2d", icon: "蝦", url: v => v }
+    shopee_shop: { label: "蝦皮賣場",   color: "#ee4d2d", icon: "蝦", url: v => v },
+    myship:      { label: "7-11 賣貨便", color: "#00824b", icon: "7", url: v => v }
   };
 
   function renderPage(kind) {
@@ -512,7 +513,7 @@
       const rows = Object.keys(CONTACTS).filter(k => String(c[k] || "").trim()).map(k => {
         const m = CONTACTS[k], v = String(c[k]).trim();
         const href = k === "email" ? (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v) ? `mailto:${v}` : "#") : safeUrl(m.url(v));
-        const shown = k === "shopee_shop" ? "看所有商品，或按「聊聊」直接詢問" : v.replace(/^https?:\/\/(www\.)?/, "");
+        const shown = k === "shopee_shop" ? "看所有商品，或按「聊聊」直接詢問" : k === "myship" ? "看我在賣貨便上的賣場，超商取貨更方便" : v.replace(/^https?:\/\/(www\.)?/, "");
         return `<a class="contact" href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
           <span class="c-icon" style="background:${m.color}">${esc(m.icon)}</span>
           <span class="c-text"><b>${esc(m.label)}</b><span>${esc(shown)}</span></span>

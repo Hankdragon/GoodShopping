@@ -40,6 +40,7 @@
   - `instagram`：IG 帳號或網址
   - `facebook`：粉專名稱或網址
   - `shopee_shop`：蝦皮賣場網址
+  - `myship`：7-11 賣貨便賣場網址
 
 ## 同一個商品在兩個平台都有賣
 
