@@ -120,11 +120,29 @@
   .go.seven { background: var(--seven); }
 
   .empty { text-align: center; color: var(--muted); padding: 48px 0; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+  .site-footer {
+    margin-top: 48px;
+    padding: 28px 0 8px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    display: grid; gap: 14px;
+    text-align: center;
+  }
+  .f-brand { color: var(--text); font-weight: 700; font-size: 16px; margin: 0; }
+  .f-tag { margin: 2px 0 0; }
+  .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .f-links a {
+    color: var(--text); text-decoration: none;
+    background: var(--chip); border-radius: 999px; padding: 6px 12px;
+  }
+  .f-links a:hover { background: var(--line); }
+  .f-note { margin: 0; line-height: 1.7; max-width: 560px; justify-self: center; }
+  .f-copy { margin: 0; font-size: 12px; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
   <header>
     <h1 id="title">Good Shopping 好物推薦</h1>
     <p class="subtitle" id="subtitle"></p>
@@ -143,7 +161,22 @@
   <main class="grid" id="grid" aria-live="polite"></main>
   <p class="empty" id="empty" hidden>找不到符合的商品</p>
 
-  <footer>部分連結可能為推廣連結</footer>
+  <footer class="site-footer">
+    <div>
+      <p class="f-brand">Good Shopping 好物推薦</p>
+      <p class="f-tag">用過、覺得好，才放上來</p>
+    </div>
+    <nav class="f-links" aria-label="頁尾連結">
+      <a href="#" data-goto="shopee">看蝦皮好物</a>
+      <a href="#" data-goto="seven">看 7-Eleven 好物</a>
+      <a href="#top">回到頂端 ↑</a>
+    </nav>
+    <p class="f-note">
+      本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面，部分為推廣連結，透過連結購買不會讓你多付任何費用。<br>
+      商品價格、庫存與優惠以各平台頁面顯示為準。
+    </p>
+    <p class="f-copy">© <span id="year"></span> Good Shopping</p>
+  </footer>
 </div>
 
 <script>
@@ -212,6 +245,12 @@
     state.category = b.dataset.cat; renderChips(); render();
   });
   $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("year").textContent = new Date().getFullYear();
+  document.querySelectorAll("[data-goto]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.querySelector(`.tab[data-store="${a.dataset.goto}"]`).click();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
 
   fetch("links.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
