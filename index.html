@@ -152,6 +152,11 @@
   .badge { color: #fff; border-radius: 6px; padding: 1px 7px; font-weight: 700; font-size: 12px; flex: none; }
   .badge.shopee { background: var(--shopee); }
   .badge.seven { background: var(--seven); box-shadow: inset 0 -3px 0 var(--seven-accent); }
+  .badge.web { background: var(--text); color: var(--bg); }
+  .badge.soon { background: #f5b301; color: #1f1d1a; }
+  .price.soon { font-size: 14px; font-weight: 800; color: #b07d00; }
+  .d-price.soon { font-size: 20px; font-weight: 800; color: #b07d00; }
+  .d-buy.web { background: var(--text); color: var(--bg); }
   .name {
     margin: 0; font-weight: 700; font-size: 15px; line-height: 1.45;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -392,7 +397,8 @@
 <script>
   const STORES = {
     shopee: { label: "蝦皮", button: "去蝦皮買" },
-    seven:  { label: "7-Eleven", button: "去 7-11 買" }
+    seven:  { label: "7-Eleven", button: "去 7-11 買" },
+    web:    { label: "介紹頁", button: "看完整介紹" }
   };
   const state = { items: [], store: "all", category: "全部", q: "", listScroll: 0, siteTitle: document.title };
   const $ = (id) => document.getElementById(id);
@@ -430,10 +436,10 @@
     return `<a class="card" href="#/item/${encodeURIComponent(i.id)}" aria-label="${esc(i.name)}">
       <div class="thumb">${thumb}</div>
       <div class="body">
-        <div class="meta">${badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+        <div class="meta">${i.status === "coming" ? `<span class="badge soon">即將推出</span>` : badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
         <p class="name">${esc(i.name)}</p>
         ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
-        <div class="foot">${i.price ? `<span class="price">${esc(i.price)}</span>` : `<span class="price none">價格見${buyLinks(i).length > 1 ? "平台" : esc(storeNames(i))}</span>`}<span class="arrow" aria-hidden="true">${ARROW}</span></div>
+        <div class="foot">${i.status === "coming" ? `<span class="price soon">即將推出</span>` : i.price ? `<span class="price">${esc(i.price)}</span>` : `<span class="price none">價格見${buyLinks(i).length > 1 ? "平台" : esc(storeNames(i))}</span>`}<span class="arrow" aria-hidden="true">${ARROW}</span></div>
       </div>
     </a>`;
   }
@@ -492,11 +498,11 @@
       <div class="d-top">
         <div class="d-img">${i.image ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}">` : "🛍️"}</div>
         <div class="d-info">
-          <div class="meta">${badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+          <div class="meta">${i.status === "coming" ? `<span class="badge soon">即將推出</span>` : badges(i)}${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
           <h2 class="d-name">${esc(i.name)}</h2>
-          ${i.price ? `<p class="d-price">${esc(i.price)}</p>` : `<p class="d-price none">價格請見${esc(storeNames(i))}頁面</p>`}
+          ${i.status === "coming" ? `<p class="d-price soon">即將推出</p>` : i.price ? `<p class="d-price">${esc(i.price)}</p>` : `<p class="d-price none">價格請見${esc(storeNames(i))}頁面</p>`}
           <div class="d-actions">${actions}</div>
-          <p class="d-hint">${links.length > 1 ? "兩個平台都買得到，選你方便的就好。" : ""}價格、庫存與優惠以${esc(storeNames(i))}頁面顯示為準</p>
+          <p class="d-hint">${i.status === "coming" ? "目前為上架前版本，內容與價格以正式上架為準。" : `${links.length > 1 ? "兩個平台都買得到，選你方便的就好。" : ""}價格、庫存與優惠以${esc(storeNames(i))}頁面顯示為準`}</p>
           ${para ? `<section class="d-desc"><h3>商品說明</h3>${para}</section>` : ""}
         </div>
       </div>
@@ -594,7 +600,7 @@
       description: [].concat(i.details || i.note || []).map(t => String(t).replace(/^!\s*/, "")).join(" "),
       category: i.category || undefined,
       image: i.image ? safeUrl(i.image) : undefined,
-      offers: price ? buyLinks(i).map(l => ({ "@type": "Offer", price, priceCurrency: "TWD", url: safeUrl(l.url) })) : undefined
+      offers: price && i.status !== "coming" ? buyLinks(i).map(l => ({ "@type": "Offer", price, priceCurrency: "TWD", url: safeUrl(l.url) })) : undefined
     });
   }
 
