@@ -55,9 +55,9 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
   header { padding: 12px 0 6px; display: flex; align-items: center; gap: 12px; position: relative; }
   .logo { display: block; width: clamp(80px, 21vw, 112px); height: auto; }
+  .home { text-decoration: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .brand-en { font-size: clamp(11px, 2.9vw, 13px); font-weight: 700; letter-spacing: .04em; line-height: 1.2; white-space: nowrap; }
   .brand-text { flex: 1; min-width: 0; }
-  .site-name { margin: 0; font-size: clamp(17px, 4.6vw, 22px); font-weight: 800; line-height: 1.25; }
-  .site-name span { font-weight: 600; color: var(--muted); font-size: .72em; letter-spacing: .02em; white-space: nowrap; }
   .subtitle .nb { display: inline-block; }
   header .subtitle { font-size: 13px; line-height: 1.45; margin-top: 2px; }
   .menu-btn {
@@ -81,7 +81,7 @@
   .menu a small { color: var(--muted); font-weight: 400; }
   .menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
   .menu-backdrop { position: fixed; inset: 0; z-index: 25; }
-  .home { display: block; flex: none; }
+  h1 { flex: none; }
   header .subtitle { font-size: 14px; line-height: 1.5; }
   h1 { margin: 0; line-height: 0; font-size: clamp(26px, 6vw, 36px); letter-spacing: .02em; }
   .subtitle { margin: 0; color: var(--muted); text-wrap: balance; }
@@ -246,9 +246,8 @@
 <body>
 <div class="wrap" id="top">
   <header>
-    <h1><a class="home" href="./" aria-label="回首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電鋪" width="760" height="494"></a></h1>
+    <h1><a class="home" href="./" aria-label="小電鋪 Good Shopping 首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電鋪" width="760" height="494"><span class="brand-en">Good Shopping</span></a></h1>
     <div class="brand-text">
-      <p class="site-name">小電鋪 <span>Good Shopping</span></p>
       <p class="subtitle" id="subtitle" hidden></p>
     </div>
     <button class="menu-btn" id="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="menu">
