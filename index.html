@@ -16,7 +16,7 @@
 <meta property="og:title" content="小電鋪 Good Shopping">
 <meta property="og:description" content="小電鋪 Good Shopping：蝦皮與 7-Eleven 商品。">
 <meta property="og:url" content="https://hankdragon.github.io/Good_Shopping/">
-<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-logo-v3.png">
+<meta property="og:image" content="https://hankdragon.github.io/Good_Shopping/images/og-logo-v4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -54,10 +54,8 @@
   }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
   header { padding: 12px 0 6px; display: flex; align-items: center; gap: 12px; position: relative; }
-  .logo { display: block; width: clamp(80px, 21vw, 112px); height: auto; }
+  .logo { display: block; width: clamp(88px, 23vw, 120px); height: auto; }
   .home { text-decoration: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .tm { font-size: .62em; font-weight: 600; margin-left: 1px; vertical-align: .55em; line-height: 0; }
-  .brand-en { font-size: clamp(11px, 2.9vw, 13px); font-weight: 700; letter-spacing: .04em; line-height: 1.2; white-space: nowrap; }
   .brand-text { flex: 1; min-width: 0; }
   .subtitle .nb { display: inline-block; }
   header .subtitle { font-size: 13px; line-height: 1.45; margin-top: 2px; }
@@ -234,7 +232,7 @@
     text-align: center;
   }
   .f-brand { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text); }
-  .f-brand img { width: 120px; height: auto; display: block; }
+  .f-brand img { width: 130px; height: auto; display: block; }
   .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .f-links a {
     color: var(--text); text-decoration: none;
@@ -248,7 +246,7 @@
 <body>
 <div class="wrap" id="top">
   <header>
-    <h1><a class="home" href="./" aria-label="小電鋪 Good Shopping 首頁"><img class="logo" id="logo" src="images/logo-xdp.png" alt="小電鋪" width="760" height="494"><span class="brand-en">Good Shopping<sup class="tm">™</sup></span></a></h1>
+    <h1><a class="home" href="./" aria-label="小電鋪 Good Shopping 首頁"><img class="logo" id="logo" src="images/logo-full.png" alt="小電鋪 Good Shopping™" width="760" height="589"></a></h1>
     <div class="brand-text">
       <p class="subtitle" id="subtitle" hidden></p>
     </div>
@@ -279,7 +277,7 @@
 
   <footer class="site-footer">
     <div>
-      <p class="f-brand"><img src="images/logo-xdp.png" alt="小電鋪" width="760" height="494" loading="lazy"><span class="brand-en">Good Shopping<sup class="tm">™</sup></span></p>
+      <p class="f-brand"><img src="images/logo-full.png" alt="小電鋪 Good Shopping™" width="760" height="589" loading="lazy"></p>
     </div>
     <nav class="f-links" aria-label="頁尾連結">
       <a href="#" data-goto="shopee">看蝦皮好物</a>
@@ -498,7 +496,7 @@
   fetch("links.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
-      if (data.title) { $("logo").alt = data.title; document.title = state.siteTitle = data.title; }
+      if (data.title) { document.title = state.siteTitle = data.title; }
       $("subtitle").hidden = !data.subtitle;
       $("subtitle").innerHTML = String(data.subtitle || "").split("，").map((t, n, all) => `<span class="nb">${esc(t)}${n < all.length - 1 ? "，" : ""}</span>`).join("");
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
