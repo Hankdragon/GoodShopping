@@ -1,0 +1,42 @@
+{
+  "title": "Good Shopping 好物推薦",
+  "subtitle": "我精選的蝦皮與 7-Eleven 好物，點了就能直接去買",
+  "items": [
+    {
+      "name": "範例商品：蝦皮好物 A",
+      "store": "shopee",
+      "category": "生活用品",
+      "price": "NT$ 199",
+      "note": "把這筆換成你的蝦皮商品連結",
+      "url": "https://shopee.tw/",
+      "image": ""
+    },
+    {
+      "name": "範例商品：蝦皮好物 B",
+      "store": "shopee",
+      "category": "3C 配件",
+      "price": "NT$ 349",
+      "note": "image 欄位可放商品圖片網址",
+      "url": "https://shopee.tw/",
+      "image": ""
+    },
+    {
+      "name": "範例商品：7-11 好物 A",
+      "store": "seven",
+      "category": "零食飲料",
+      "price": "NT$ 120",
+      "note": "把這筆換成你的 7-Eleven 商品連結",
+      "url": "https://shopping.7-11.com.tw/",
+      "image": ""
+    },
+    {
+      "name": "範例商品：7-11 好物 B",
+      "store": "seven",
+      "category": "生活用品",
+      "price": "NT$ 259",
+      "note": "賣貨便的連結也可以放在這裡",
+      "url": "https://myship.7-11.com.tw/",
+      "image": ""
+    }
+  ]
+}

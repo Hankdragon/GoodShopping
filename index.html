@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Shopping 好物推薦</title>
+<meta name="description" content="精選蝦皮與 7-Eleven 購物連結">
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --card: #ffffff;
+    --text: #1f1d1a;
+    --muted: #6f6a63;
+    --line: #e7e2db;
+    --chip: #efebe5;
+    --shopee: #ee4d2d;
+    --seven: #00824b;
+    --seven-accent: #f47920;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --card: #22201d;
+      --text: #f2efea;
+      --muted: #a39d94;
+      --line: #34312c;
+      --chip: #2c2a26;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 36px 0 20px; }
+  h1 { margin: 0 0 6px; font-size: clamp(26px, 6vw, 36px); letter-spacing: .02em; }
+  .subtitle { margin: 0; color: var(--muted); }
+
+  .controls {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    padding: 12px 0;
+    display: grid; gap: 10px;
+  }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 10px 12px;
+    font: inherit; font-weight: 600;
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tab[data-store="shopee"][aria-selected="true"] { background: var(--shopee); border-color: var(--shopee); color: #fff; }
+  .tab[data-store="seven"][aria-selected="true"] { background: var(--seven); border-color: var(--seven); color: #fff; }
+  .count { font-weight: 400; opacity: .75; margin-left: 4px; }
+
+  .search {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font: inherit;
+  }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    border: 0; border-radius: 999px;
+    background: var(--chip); color: var(--text);
+    padding: 6px 12px; font: inherit; font-size: 14px;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    background: var(--chip);
+    display: grid; place-items: center;
+    font-size: 40px; font-weight: 700; color: var(--muted);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .badge { color: #fff; border-radius: 6px; padding: 2px 7px; font-weight: 700; font-size: 12px; }
+  .badge.shopee { background: var(--shopee); }
+  .badge.seven { background: var(--seven); box-shadow: inset 0 -3px 0 var(--seven-accent); }
+  .name { font-weight: 700; margin: 0; }
+  .note { margin: 0; color: var(--muted); font-size: 14px; }
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; }
+  .price { font-weight: 700; }
+  .go { border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .go.shopee { background: var(--shopee); }
+  .go.seven { background: var(--seven); }
+
+  .empty { text-align: center; color: var(--muted); padding: 48px 0; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Good Shopping 好物推薦</h1>
+    <p class="subtitle" id="subtitle"></p>
+  </header>
+
+  <div class="controls">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-store="all" aria-selected="true">全部<span class="count" id="c-all"></span></button>
+      <button class="tab" role="tab" data-store="shopee" aria-selected="false">蝦皮<span class="count" id="c-shopee"></span></button>
+      <button class="tab" role="tab" data-store="seven" aria-selected="false">7-Eleven<span class="count" id="c-seven"></span></button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="搜尋商品名稱…" aria-label="搜尋商品">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <p class="empty" id="empty" hidden>找不到符合的商品</p>
+
+  <footer>部分連結可能為推廣連結</footer>
+</div>
+
+<script>
+  const STORES = {
+    shopee: { label: "蝦皮", button: "去蝦皮買" },
+    seven:  { label: "7-Eleven", button: "去 7-11 買" }
+  };
+  const state = { items: [], store: "all", category: "全部", q: "" };
+  const $ = (id) => document.getElementById(id);
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function safeUrl(u) {
+    try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : "#"; } catch { return "#"; }
+  }
+
+  function renderChips() {
+    const pool = state.items.filter(i => state.store === "all" || i.store === state.store);
+    const cats = ["全部", ...new Set(pool.map(i => i.category).filter(Boolean))];
+    if (!cats.includes(state.category)) state.category = "全部";
+    $("chips").innerHTML = cats.map(c =>
+      `<button class="chip" aria-pressed="${c === state.category}" data-cat="${esc(c)}">${esc(c)}</button>`
+    ).join("");
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    const list = state.items.filter(i =>
+      (state.store === "all" || i.store === state.store) &&
+      (state.category === "全部" || i.category === state.category) &&
+      (!q || `${i.name} ${i.note || ""} ${i.category || ""}`.toLowerCase().includes(q))
+    );
+    $("grid").innerHTML = list.map(i => {
+      const s = STORES[i.store] || { label: i.store, button: "前往購買" };
+      const thumb = i.image
+        ? `<img src="${esc(safeUrl(i.image))}" alt="${esc(i.name)}" loading="lazy">`
+        : "🛍️";
+      return `<a class="card" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer sponsored">
+        <div class="thumb">${thumb}</div>
+        <div class="body">
+          <div class="meta"><span class="badge ${esc(i.store)}">${esc(s.label)}</span>${i.category ? `<span>${esc(i.category)}</span>` : ""}</div>
+          <p class="name">${esc(i.name)}</p>
+          ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
+          <div class="foot"><span class="price">${esc(i.price || "")}</span><span class="go ${esc(i.store)}">${esc(s.button)} →</span></div>
+        </div>
+      </a>`;
+    }).join("");
+    $("empty").hidden = list.length > 0;
+  }
+
+  function setCounts() {
+    $("c-all").textContent = state.items.length;
+    $("c-shopee").textContent = state.items.filter(i => i.store === "shopee").length;
+    $("c-seven").textContent = state.items.filter(i => i.store === "seven").length;
+  }
+
+  document.querySelector(".tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    state.store = b.dataset.store;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === b));
+    renderChips(); render();
+  });
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    state.category = b.dataset.cat; renderChips(); render();
+  });
+  $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+
+  fetch("links.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      if (data.title) { $("title").textContent = data.title; document.title = data.title; }
+      $("subtitle").textContent = data.subtitle || "";
+      state.items = Array.isArray(data.items) ? data.items : [];
+      setCounts(); renderChips(); render();
+    })
+    .catch(() => { $("empty").textContent = "商品清單載入失敗，請稍後再試"; $("empty").hidden = false; });
+</script>
+</body>
+</html>
