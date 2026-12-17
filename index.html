@@ -230,9 +230,8 @@
     display: grid; gap: 14px;
     text-align: center;
   }
-  .f-brand { margin: 0; line-height: 0; }
-  .f-brand img { width: 140px; height: auto; }
-  .f-tag { margin: 2px 0 0; }
+  .f-brand { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text); }
+  .f-brand img { width: 120px; height: auto; display: block; }
   .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .f-links a {
     color: var(--text); text-decoration: none;
@@ -277,8 +276,7 @@
 
   <footer class="site-footer">
     <div>
-      <p class="f-brand"><img src="images/logo-xdp.png" alt="小電鋪" width="760" height="494" loading="lazy"></p>
-      <p class="f-tag">用過、覺得好，才放上來</p>
+      <p class="f-brand"><img src="images/logo-xdp.png" alt="小電鋪" width="760" height="494" loading="lazy"><span class="brand-en">Good Shopping</span></p>
     </div>
     <nav class="f-links" aria-label="頁尾連結">
       <a href="#" data-goto="shopee">看蝦皮好物</a>
