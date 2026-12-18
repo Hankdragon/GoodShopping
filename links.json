@@ -11,7 +11,7 @@
     "instagram": "",
     "facebook": "",
     "shopee_shop": "https://shopee.tw/s1dkckzbys",
-    "myship": "https://myship.7-11.com.tw/seller/profile?id=GM2612171356949"
+    "myship": "https://myship.7-11.com.tw/general/detail/GM2612181439314"
   },
   "items": [
     {
@@ -48,7 +48,7 @@
       "also": [
         {
           "store": "seven",
-          "url": "https://myship.7-11.com.tw/general/detail/GM2612171356949"
+          "url": "https://myship.7-11.com.tw/general/detail/GM2612181439314"
         }
       ]
     },
@@ -205,6 +205,12 @@
           "caption": "Type-C 接口",
           "image": "images/station1-new.jpg",
           "price": "NT$599"
+        }
+      ],
+      "also": [
+        {
+          "store": "seven",
+          "url": "https://myship.7-11.com.tw/general/detail/GM2612181439314"
         }
       ]
     },
