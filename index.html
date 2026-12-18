@@ -342,6 +342,14 @@
   .sold-btn svg { width: 18px; height: 18px; transition: transform .2s; flex: none; }
   .sold-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
   #sold-grid { margin-top: 14px; }
+  .legal-updated { margin: -4px 0 16px; color: var(--muted); font-size: 13px; }
+  .legal h3 { margin: 22px 0 8px; font-size: 16px; }
+  .legal h3:first-child { margin-top: 0; }
+  .legal p { margin: 0 0 10px; line-height: 1.85; }
+  .legal ul { margin: 0 0 10px; padding-left: 1.3em; line-height: 1.85; }
+  .legal li + li { margin-top: 4px; }
+  .legal-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 0; font-size: 13px; }
+  .legal-links a { color: var(--muted); }
   .related { margin-top: 36px; }
   .related h3 { margin: 0 0 12px; font-size: 17px; }
 
@@ -523,6 +531,8 @@
           <ul>
             <li><a href="#/about">關於我們</a></li>
             <li><a href="#/contact">聯絡方式</a></li>
+            <li><a href="#/privacy">隱私權政策</a></li>
+            <li><a href="#/terms">使用條款</a></li>
             <li id="f-mail-li" hidden><a href="#" id="f-mail">寄信給我</a></li>
           </ul>
         </nav>
@@ -716,6 +726,20 @@
       pg.innerHTML = `${back}<h2>關於我們</h2><div class="panel">${paras || "<p>內容整理中。</p>"}</div>
         <p class="page-note"><a href="#/contact">聯絡方式 →</a></p>`;
       document.title = `關於我們｜${state.siteTitle}`;
+    } else if (kind === "privacy" || kind === "terms") {
+      const L = (state.legal || {})[kind] || {};
+      const secs = [].concat(L.sections || []).map(sec => {
+        const ps = [].concat(sec.p || []); let out = "", list = [];
+        const flush = () => { if (list.length) { out += `<ul>${list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; list = []; } };
+        ps.forEach(t => { t = String(t); if (t.startsWith("- ")) list.push(t.slice(2)); else { flush(); out += `<p>${esc(t)}</p>`; } });
+        flush();
+        return `<h3>${esc(sec.h || "")}</h3>${out}`;
+      }).join("");
+      const title = L.title || (kind === "privacy" ? "隱私權政策" : "使用條款");
+      pg.innerHTML = `${back}<h2>${esc(title)}</h2>${state.legal && state.legal.updated ? `<p class="legal-updated">最後更新：${esc(state.legal.updated)}</p>` : ""}
+        <div class="panel legal">${secs || "<p>內容整理中。</p>"}</div>
+        <p class="page-note"><a href="#/${kind === "privacy" ? "terms" : "privacy"}">${kind === "privacy" ? "使用條款與免責聲明" : "隱私權政策"} →</a></p>`;
+      document.title = `${title}｜${state.siteTitle}`;
     } else {
       const c = state.contact || {};
       const has = k => String(c[k] || "").trim();
@@ -787,7 +811,7 @@
     const m = location.hash.match(/^#\/item\/(.+)$/);
     const id = m ? decodeURIComponent(m[1]) : (!location.hash && ITEM_PAGE) || "";
     const item = id && state.items.find(i => i.id === id);
-    const page = (location.hash.match(/^#\/(about|contact)$/) || [])[1];
+    const page = (location.hash.match(/^#\/(about|contact|privacy|terms)$/) || [])[1];
     if (page) {
       if (!$("list-view").hidden) state.listScroll = window.scrollY;
       renderPage(page);
@@ -901,7 +925,7 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       if (data.title) document.title = state.siteTitle = data.title;
-      state.about = data.about; state.contact = data.contact;
+      state.about = data.about; state.contact = data.contact; state.legal = data.legal;
       const ct = data.contact || {};
       if (ct.shopee_shop) { $("f-shop").href = $("nav-shop").href = safeUrl(ct.shopee_shop); $("f-shop").hidden = $("nav-shop").hidden = false; }
       if (ct.myship) { $("f-myship").href = safeUrl(ct.myship); $("f-myship").hidden = false; }
