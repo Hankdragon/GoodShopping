@@ -328,6 +328,14 @@
   .d-desc p { margin: 0 0 10px; line-height: 1.85; }
   .d-desc .hl { font-weight: 700; color: var(--shopee); }
   .detail[data-store="seven"] .d-desc .hl { color: var(--seven); }
+  .d-ver { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+  .d-ver h3 { margin: 0 0 12px; font-size: 16px; }
+  .vers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vers a { display: block; text-decoration: none; color: inherit; }
+  .vers .v-img { position: relative; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .vers .v-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .vers .v-cap { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+  .vers .v-cap b { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--chip); font-size: 13px; }
   .related { margin-top: 36px; }
   .related h3 { margin: 0 0 12px; font-size: 17px; }
 
@@ -624,6 +632,9 @@
     const para = details.filter(t => String(t).trim()).map(t =>
       String(t).startsWith("!") ? `<p class="hl">${esc(String(t).slice(1).trim())}</p>` : `<p>${esc(t)}</p>`
     ).join("");
+    const vers = (Array.isArray(i.versions) ? i.versions : []).filter(v => v && v.image).map(v =>
+      `<a href="${esc(safeUrl(v.image))}" target="_blank" rel="noopener"><div class="v-img"><img src="${esc(safeUrl(v.image))}" alt="${esc((v.label || "") + " " + (v.caption || ""))}" loading="lazy"></div><div class="v-cap">${v.label ? `<b>${esc(v.label)}</b>` : ""}${esc(v.caption || "")}</div></a>`
+    ).join("");
     const others = state.items.filter(x => x !== i);
     const related = [...others.filter(x => x.store === i.store), ...others.filter(x => x.store !== i.store)].slice(0, 4);
     const links = buyLinks(i);
@@ -647,6 +658,7 @@
           <div class="d-actions">${actions}</div>
           <p class="d-hint">${i.status === "coming" ? "目前為上架前版本，內容與價格以正式上架為準。" : `${links.length > 1 ? "兩個平台都買得到，選你方便的就好。" : ""}價格、庫存與優惠以${esc(storeNames(i))}頁面顯示為準`}</p>
           ${para ? `<section class="d-desc"><h3>商品說明</h3>${para}</section>` : ""}
+          ${vers ? `<section class="d-ver"><h3>舊版與新版</h3><div class="vers">${vers}</div></section>` : ""}
         </div>
       </div>
       ${related.length ? `<section class="related"><h3>其他好物</h3><div class="grid">${related.map(cardHtml).join("")}</div></section>` : ""}`;

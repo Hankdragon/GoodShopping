@@ -192,7 +192,19 @@
         "新版：改用新款電源接口。",
         "共同點：線路規劃、電路設計及功能配置皆相同。"
       ],
-      "soldout": true
+      "soldout": true,
+      "versions": [
+        {
+          "label": "舊版",
+          "caption": "USB-B 接口",
+          "image": "images/station1-old.jpg"
+        },
+        {
+          "label": "新版",
+          "caption": "Type-C 接口",
+          "image": "images/station1-new.jpg"
+        }
+      ]
     },
     {
       "id": "sp-26395931154",

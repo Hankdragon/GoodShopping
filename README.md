@@ -51,3 +51,14 @@
   { "store": "seven", "url": "https://myship.7-11.com.tw/..." }
 ]
 ```
+
+## 版本照片（versions）
+
+商品有不同版本時，加上 `versions`，詳細頁會出現「舊版與新版」並排照片：
+
+```json
+"versions": [
+  { "label": "舊版", "caption": "USB-B 接口", "image": "images/station1-old.jpg" },
+  { "label": "新版", "caption": "Type-C 接口", "image": "images/station1-new.jpg" }
+]
+```
