@@ -412,7 +412,7 @@
   .site-footer { margin-top: 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   .f-main { display: grid; gap: 28px; padding: 32px 0 24px; }
   @media (min-width: 720px) { .f-main { grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding: 40px 0 28px; } }
-  .f-brand { display: grid; gap: 14px; justify-items: start; }
+  .f-brand { display: grid; gap: 14px; justify-items: start; align-content: start; }
   @media (max-width: 719px) { .f-brand { justify-items: center; text-align: center; } }
   .f-brand .brand { color: var(--text); }
   .f-shop-btn {
@@ -438,7 +438,11 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; font-size: 12px; line-height: 1.7;
   }
   .f-note { margin: 0; }
-  .f-copy { margin: 0; }
+  .f-copy { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 0; align-items: center; }
+  .f-copy a { color: inherit; text-decoration: none; }
+  .f-copy a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .f-copy > * + *::before { content: "·"; margin: 0 8px; opacity: .6; }
+  @media (max-width: 719px) { .f-copy { justify-content: center; } }
   .to-top {
     flex: none; display: inline-flex; align-items: center; gap: 4px;
     border: 1px solid var(--line); background: var(--card); color: var(--text);
@@ -522,10 +526,8 @@
       <div class="f-cols">
         <nav class="f-col" aria-label="逛逛">
           <h4>逛逛</h4>
-          <ul>
+          <ul id="f-browse">
             <li><a href="#" data-goto="all">全部商品</a></li>
-            <li><a href="#" data-goto="shopee">蝦皮好物</a></li>
-            <li><a href="#" data-goto="seven">7-Eleven 好物</a></li>
           </ul>
         </nav>
         <nav class="f-col" aria-label="資訊">
@@ -533,8 +535,6 @@
           <ul>
             <li><a href="#/about">關於我們</a></li>
             <li><a href="#/contact">聯絡方式</a></li>
-            <li><a href="#/privacy">隱私權政策</a></li>
-            <li><a href="#/terms">使用條款</a></li>
             <li id="f-mail-li" hidden><a href="#" id="f-mail">寄信給我</a></li>
           </ul>
         </nav>
@@ -543,7 +543,7 @@
     <div class="f-bottom">
       <div>
         <p class="f-note">本站連結會前往蝦皮購物與 7-ELEVEN 的官方頁面，商品價格、庫存與優惠以各平台頁面顯示為準。</p>
-        <p class="f-copy">© <span id="year"></span> 小電鋪 Good Shopping</p>
+        <p class="f-copy"><span>© <span id="year"></span> 小電鋪 Good Shopping</span><a href="#/privacy">隱私權政策</a><a href="#/terms">使用條款</a></p>
       </div>
       <button class="to-top" id="to-top" type="button">回到頂端 ↑</button>
     </div>
@@ -842,11 +842,18 @@
 
   /* ---------- menu ---------- */
   function goList(store, cat) {
-    if (ITEM_PAGE) { location.href = ROOT; return; }
+    if (ITEM_PAGE) { try { sessionStorage.setItem("goto", JSON.stringify([store, cat || ""])); } catch (e) {} location.href = ROOT; return; }
     if (location.hash) location.hash = "";
     selectStore(store);
-    if (cat) { state.category = cat; renderChips(); render(); }
+    state.category = cat || "全部"; renderChips(); render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function renderFooterCats() {
+    const count = {};
+    state.items.forEach(i => { if (i.category) count[i.category] = (count[i.category] || 0) + 1; });
+    const cats = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 4);
+    $("f-browse").innerHTML = `<li><a href="#" data-goto="all">全部商品</a></li>` +
+      cats.map(c => `<li><a href="#" data-goto="all" data-cat="${esc(c)}">${esc(c)}</a></li>`).join("");
   }
   function renderMenu() {
     const n = st => state.items.filter(i => st === "all" || sellsAt(i, st)).length;
@@ -921,7 +928,10 @@
   });
   $("year").textContent = new Date().getFullYear();
   $("to-top").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-  document.querySelectorAll("[data-goto]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); goList(a.dataset.goto); }));
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-goto]"); if (!a) return;
+    e.preventDefault(); goList(a.dataset.goto, a.dataset.cat || "");
+  });
 
   fetch("links.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -933,7 +943,9 @@
       if (ct.myship) { $("f-myship").href = safeUrl(ct.myship); $("f-myship").hidden = false; }
       if (ct.email && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(ct.email.trim())) { $("f-mail").href = `mailto:${ct.email.trim()}`; $("f-mail-li").hidden = false; }
       state.items = (Array.isArray(data.items) ? data.items : []).map((i, n) => ({ ...i, id: String(i.id || n + 1) }));
-      setCounts(); renderChips(); render(); renderMenu(); route();
+      setCounts(); renderChips(); render(); renderMenu(); renderFooterCats(); route();
+      let go = null; try { go = JSON.parse(sessionStorage.getItem("goto") || "null"); sessionStorage.removeItem("goto"); } catch (e) {}
+      if (go && !ITEM_PAGE && !location.hash) goList(go[0], go[1]);
     })
     .catch(() => { $("grid").innerHTML = ""; $("result").textContent = ""; $("empty").textContent = "商品清單載入失敗，請稍後再試"; $("empty").hidden = false; });
 </script>
