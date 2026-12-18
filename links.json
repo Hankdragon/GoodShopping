@@ -188,8 +188,8 @@
         "!方便的話請提前一個禮拜告知，感謝您的配合！",
         "※ 不含考試 IC。",
         "目前有舊版與新版兩種，主要差異在電源接口不同，內部線路規劃與電路配置皆相同。",
-        "舊版：採用舊款電源接口。",
-        "新版：改用新款電源接口。",
+        "舊版（NT$499）：採用舊款電源接口（USB-B）。",
+        "新版（NT$599）：改用新款電源接口（Type-C）。",
         "共同點：線路規劃、電路設計及功能配置皆相同。"
       ],
       "soldout": true,
@@ -197,12 +197,14 @@
         {
           "label": "舊版",
           "caption": "USB-B 接口",
-          "image": "images/station1-old.jpg"
+          "image": "images/station1-old.jpg",
+          "price": "NT$499"
         },
         {
           "label": "新版",
           "caption": "Type-C 接口",
-          "image": "images/station1-new.jpg"
+          "image": "images/station1-new.jpg",
+          "price": "NT$599"
         }
       ]
     },

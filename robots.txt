@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hankdragon.github.io/GoodShopping/sitemap.xml

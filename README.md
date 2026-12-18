@@ -62,3 +62,18 @@
   { "label": "新版", "caption": "Type-C 接口", "image": "images/station1-new.jpg" }
 ]
 ```
+
+## 改完 links.json 之後：執行 build.py
+
+```
+python3 build.py
+```
+
+會自動產生：
+
+- `item/<id>/`：每個商品自己的網址（例如 `item/hw-repair-station1/`），分享到 LINE、FB 會顯示該商品的卡片
+- `images/og/`：每個商品的分享卡片（1200×630，價格或照片改了會自動重做）
+- `sitemap.xml`、`robots.txt`：給 Google 用
+
+需要 Python 和 Playwright（`pip install playwright && playwright install chromium`）。
+售完的商品會自動收進首頁下方的「已售完商品」。
