@@ -382,6 +382,7 @@
   .contacts { display: grid; gap: 10px; }
   @media (min-width: 720px) { .contacts.two { grid-template-columns: 1fr 1fr; } }
   .c-icon svg { width: 22px; height: 22px; }
+  .c-icon svg.line-logo { width: 36px; height: 36px; }
   .c-actions { margin-left: auto; display: flex; gap: 6px; flex: none; }
   @media (max-width: 519px) {
     .contact:has(.c-actions) { flex-wrap: wrap; }
@@ -712,7 +713,7 @@
   }
 
   const CONTACTS = {
-    line:        { label: "LINE",      color: "#06c755", icon: "L", iconHtml: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M12 3.2c-5 0-9 3.3-9 7.5 0 3.7 3.2 6.8 7.5 7.4.3.1.7.2.8.5.1.3 0 .8-.1 1.1l-.2 1.1c-.1.4.3.6.7.3 1.4-.9 4.4-2.9 6.1-4.9 1.1-1.3 1.2-2.5 1.2-3.5 0-4.2-4-7.5-9-7.5z\"/></svg>", hideSub: true, url: v => /^https?:/.test(v) ? v : `https://line.me/ti/p/~${encodeURIComponent(v.replace(/^@?/, ""))}` },
+    line:        { label: "LINE",      color: "#06c755", icon: "L", iconHtml: "<svg class=\"line-logo\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M12 3.2c-5 0-9 3.3-9 7.5 0 3.7 3.2 6.8 7.5 7.4.3.1.7.2.8.5.1.3 0 .8-.1 1.1l-.2 1.1c-.1.4.3.6.7.3 1.4-.9 4.4-2.9 6.1-4.9 1.1-1.3 1.2-2.5 1.2-3.5 0-4.2-4-7.5-9-7.5z\"/><text x=\"12\" y=\"10.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"800\" font-size=\"4.6\" letter-spacing=\"0.1\" fill=\"#06c755\">LINE</text></svg>", hideSub: true, url: v => /^https?:/.test(v) ? v : `https://line.me/ti/p/~${encodeURIComponent(v.replace(/^@?/, ""))}` },
     email:       { label: "Email",     color: "#1f1d1a", icon: "@",  url: v => `mailto:${v}` },
     instagram:   { label: "Instagram", color: "#d62976", icon: "IG", url: v => /^https?:/.test(v) ? v : `https://instagram.com/${encodeURIComponent(v.replace(/^@/, ""))}` },
     facebook:    { label: "Facebook",  color: "#1877f2", icon: "f",  url: v => /^https?:/.test(v) ? v : `https://facebook.com/${encodeURIComponent(v)}` },
